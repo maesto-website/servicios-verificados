@@ -1,0 +1,2417 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#111318">
+<title>MAESTO · Servicios Verificados</title>
+<meta name="description" content="Encuentra maestros verificados cerca de ti. Gasfitería, electricidad, pintura y más. Directo al WhatsApp, sin intermediarios.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800;900&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ─── TOKENS ─────────────────────────────────── */
+:root {
+  --c:       #C8773A;
+  --c-lt:    #E09B5C;
+  --g:       #2A5C45;
+  --g-lt:    #3a7a5e;
+  --bg:      #111318;
+  --bg2:     #16191f;
+  --bg3:     #1c2028;
+  --cream:   #F2EDE4;
+  --muted:   rgba(242,237,228,0.45);
+  --muted2:  rgba(242,237,228,0.22);
+  --line:    rgba(255,255,255,0.07);
+  --glass:   rgba(255,255,255,0.035);
+  --glass-b: rgba(255,255,255,0.08);
+  --glow-c:  rgba(200,119,58,0.18);
+  --glow-g:  rgba(42,92,69,0.18);
+  --r:       14px;
+  --r-lg:    22px;
+  --ease:    cubic-bezier(.4,0,.2,1);
+  --t:       .25s var(--ease);
+  --fd:      'Syne', sans-serif;
+  --fb:      'DM Sans', sans-serif;
+  /* ─ Tipografía de referencia ─ */
+  --font-d:  'Playfair Display', Georgia, serif;
+  --font-b:  'DM Sans', system-ui, sans-serif;
+  --font-m:  'DM Mono', 'Courier New', monospace;
+  /* ─ Superficies extra ─ */
+  --surf:    rgba(255,255,255,0.05);
+  --border:  rgba(255,255,255,0.10);
+  --border2: rgba(255,255,255,0.06);
+  --wa:      #25D366;
+  --shadow:  0 8px 32px rgba(0,0,0,0.45);
+}
+
+/* ─── RESET ──────────────────────────────────── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  background:var(--bg);color:var(--cream);
+  font-family:var(--fb);font-size:16px;line-height:1.6;
+  overflow-x:hidden;-webkit-font-smoothing:antialiased;
+}
+a{text-decoration:none;color:inherit}
+button{cursor:pointer;border:none;outline:none;background:none;font-family:var(--fb)}
+input,select{font-family:var(--fb);color:var(--cream)}
+ul{list-style:none}
+
+/* Subtle grain */
+body::after{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:9000;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)' opacity='.028'/%3E%3C/svg%3E");
+  opacity:.5;
+}
+
+/* ─── LAYOUT ─────────────────────────────────── */
+.wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 20px}
+
+/* ─── TYPE ───────────────────────────────────── */
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:var(--fd);font-size:10px;font-weight:700;
+  letter-spacing:.2em;text-transform:uppercase;color:var(--c);
+  margin-bottom:18px;
+}
+.eyebrow::before{content:'';display:block;width:20px;height:1px;background:var(--c)}
+
+.sec-label{
+  font-family:var(--fd);font-size:10px;font-weight:700;
+  letter-spacing:.2em;text-transform:uppercase;color:var(--c);
+  margin-bottom:16px;
+}
+
+h2.sec-title{
+  font-family:var(--fd);font-size:clamp(26px,4vw,42px);
+  font-weight:800;letter-spacing:-.025em;line-height:1.1;
+  color:var(--cream);margin-bottom:12px;
+}
+h2.sec-title em{font-style:normal;color:var(--c)}
+
+.sec-sub{
+  font-size:15px;color:var(--muted);
+  max-width:460px;margin:0 auto;line-height:1.65;
+}
+
+/* ─── BADGES ─────────────────────────────────── */
+.badge{
+  display:inline-flex;align-items:center;gap:5px;
+  padding:4px 10px;border-radius:100px;
+  font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+}
+.badge-brand{background:rgba(200,119,58,.1);border:1px solid rgba(200,119,58,.28);color:var(--c-lt)}
+.badge-verified{background:rgba(42,92,69,.15);border:1px solid rgba(42,92,69,.4);color:#5fc990}
+
+/* ─── BUTTONS ────────────────────────────────── */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:14px 26px;border-radius:100px;
+  font-family:var(--fd);font-weight:700;font-size:14px;letter-spacing:.01em;
+  transition:transform var(--t), box-shadow var(--t), background var(--t);
+  white-space:nowrap;
+}
+.btn svg{flex-shrink:0}
+
+.btn-primary{
+  background:linear-gradient(135deg,var(--c),var(--c-lt));
+  color:#fff;box-shadow:0 4px 22px rgba(200,119,58,.32);
+}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(200,119,58,.48)}
+.btn-primary:active{transform:translateY(0)}
+
+.btn-outline{
+  background:transparent;border:1px solid var(--glass-b);
+  color:var(--cream);
+}
+.btn-outline:hover{background:var(--glass);border-color:rgba(200,119,58,.35);transform:translateY(-2px)}
+
+.btn-green{
+  background:linear-gradient(135deg,var(--g),var(--g-lt));
+  color:#fff;box-shadow:0 4px 22px rgba(42,92,69,.3);
+}
+.btn-green:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(42,92,69,.45)}
+
+.btn-wa{
+  background:#25D366;color:#fff;
+  font-size:13px;padding:10px 16px;
+  box-shadow:0 4px 14px rgba(37,211,102,.28);
+}
+.btn-wa:hover{background:#1ebe5d;transform:translateY(-1px);box-shadow:0 6px 20px rgba(37,211,102,.4)}
+
+/* ─── NAVBAR ─────────────────────────────────── */
+#nav{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  height:64px;display:flex;align-items:center;
+  /* Fallback sin backdrop-filter */
+  background:rgba(17,19,24,.95);
+  border-bottom:1px solid var(--border2);
+  transition:background-color .25s ease, border-color .25s ease;
+}
+@supports(backdrop-filter:blur(1px)){
+  #nav{background:rgba(17,19,24,.8);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+}
+#nav.scrolled{background:rgba(10,11,15,.97);border-bottom-color:var(--border)}
+
+.nav-row{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%}
+
+.nav-logo{
+  font-family:var(--font-d);font-size:22px;font-weight:900;
+  letter-spacing:-.5px;line-height:1;
+  background:linear-gradient(135deg,var(--cream) 30%,var(--c-lt) 70%,var(--c));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  display:flex;flex-direction:column;
+}
+.nav-logo small{
+  display:block;font-family:var(--font-m);font-size:9px;
+  letter-spacing:2px;-webkit-text-fill-color:var(--muted);color:var(--muted);margin-top:2px;
+}
+
+.nav-links{display:flex;align-items:center;gap:28px}
+.nav-links a{font-size:13px;font-weight:500;color:var(--muted);transition:color .2s}
+.nav-links a:hover{color:var(--cream)}
+
+.nav-actions{display:flex;gap:10px;align-items:center}
+.nav-actions .btn{padding:8px 18px;font-size:12px;font-weight:700}
+.nav-actions .btn-primary{
+  background:linear-gradient(135deg,var(--c),var(--c-lt));
+  color:#fff;box-shadow:0 4px 16px rgba(200,119,58,.3);
+}
+
+.nav-ham{
+  display:none;flex-direction:column;gap:5px;
+  padding:8px;z-index:1001;background:none;border:none;cursor:pointer;
+}
+.nav-ham span{
+  display:block;width:24px;height:2px;
+  background:var(--cream);border-radius:2px;
+  transition:transform .25s ease, opacity .25s ease;
+  transform-origin:center;
+}
+.nav-ham[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.nav-ham[aria-expanded="true"] span:nth-child(2){opacity:0;transform:scaleX(0)}
+.nav-ham[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+/* mobile drawer */
+.mob-menu{
+  display:none;position:fixed;inset:0;z-index:999;
+  background:rgba(10,11,15,.97);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  flex-direction:column;align-items:center;justify-content:center;
+  gap:36px;padding:24px;
+}
+.mob-menu.open{display:flex}
+.mob-menu a{font-family:var(--font-d);font-size:30px;font-weight:800;color:var(--cream);transition:color var(--t)}
+.mob-menu a:hover{color:var(--c)}
+.mob-ctas{display:flex;flex-direction:column;gap:12px;width:100%;max-width:280px;margin-top:12px}
+.mob-ctas .btn{width:100%;justify-content:center}
+
+/* ─── HERO ───────────────────────────────────── */
+#hero{
+  min-height:100svh;display:flex;flex-direction:column;
+  justify-content:center;align-items:center;text-align:center;
+  padding:120px 0 80px;position:relative;overflow:hidden;
+}
+
+/* Background — orbs only, no floating cards */
+.hero-orb{
+  position:absolute;border-radius:50%;pointer-events:none;
+  animation:orb-drift var(--dur,14s) ease-in-out infinite alternate;
+}
+.hero-orb-1{
+  width:560px;height:560px;right:-140px;top:-140px;
+  background:radial-gradient(circle,rgba(200,119,58,.16) 0%,transparent 68%);
+  filter:blur(60px);--dur:13s;
+}
+.hero-orb-2{
+  width:440px;height:440px;left:-100px;bottom:-80px;
+  background:radial-gradient(circle,rgba(42,92,69,.16) 0%,transparent 68%);
+  filter:blur(60px);--dur:17s;
+}
+@keyframes orb-drift{
+  from{transform:translate(0,0)}
+  to{transform:translate(30px,-30px)}
+}
+
+.hero-grid{
+  position:absolute;inset:0;pointer-events:none;
+  background-image:
+    linear-gradient(var(--line) 1px,transparent 1px),
+    linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:64px 64px;
+  mask-image:radial-gradient(ellipse 70% 60% at 50% 40%,black,transparent);
+}
+
+.hero-content{
+  position:relative;z-index:1;
+  max-width:760px;margin:0 auto;
+  animation:hero-in .9s var(--ease) both;
+}
+@keyframes hero-in{
+  from{opacity:0;transform:translateY(24px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+.hero-h1{
+  font-family:var(--fd);font-size:clamp(42px,7vw,80px);
+  font-weight:800;letter-spacing:-.035em;line-height:1.04;
+  color:var(--cream);margin-bottom:22px;
+}
+.hero-h1 em{font-style:normal;color:var(--c)}
+
+.hero-p{
+  font-size:clamp(15px,2vw,18px);color:var(--muted);
+  line-height:1.7;margin-bottom:40px;
+  max-width:520px;margin-left:auto;margin-right:auto;
+}
+
+.hero-ctas{
+  display:flex;gap:12px;justify-content:center;
+  flex-wrap:wrap;margin-bottom:56px;
+}
+
+/* Trust strip — replaces the floating cards */
+.trust-strip{
+  display:flex;align-items:center;justify-content:center;
+  gap:0;border:1px solid var(--line);border-radius:100px;
+  background:var(--glass);backdrop-filter:blur(12px);
+  overflow:hidden;flex-wrap:wrap;
+}
+.trust-item{
+  display:flex;align-items:center;gap:7px;
+  padding:12px 20px;
+  font-size:12px;font-weight:600;color:var(--muted);
+  border-right:1px solid var(--line);
+  transition:color var(--t);
+}
+.trust-item:last-child{border-right:none}
+.trust-item:hover{color:var(--cream)}
+.trust-icon{font-size:16px;line-height:1}
+
+/* Ticker — live maestros */
+.ticker-wrap{
+  width:100%;overflow:hidden;
+  mask-image:linear-gradient(90deg,transparent,black 8%,black 92%,transparent);
+  margin-top:48px;
+}
+.ticker{
+  display:flex;gap:10px;width:max-content;
+  animation:ticker-scroll 28s linear infinite;
+}
+.ticker:hover{animation-play-state:paused}
+@keyframes ticker-scroll{
+  from{transform:translateX(0)}
+  to{transform:translateX(-50%)}
+}
+.ticker-chip{
+  display:flex;align-items:center;gap:8px;
+  background:var(--bg2);border:1px solid var(--line);
+  border-radius:100px;padding:8px 14px;
+  font-size:12px;font-weight:500;color:var(--muted);
+  white-space:nowrap;flex-shrink:0;
+}
+.ticker-chip-ava{
+  width:24px;height:24px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--fd);font-size:9px;font-weight:800;color:#fff;
+}
+.ticker-chip-dot{
+  width:6px;height:6px;border-radius:50%;background:#5fc990;
+  margin-left:2px;flex-shrink:0;
+}
+
+/* ─── SECTION: DIRECTORIO ────────────────────── */
+#directorio{padding:96px 0;position:relative}
+#directorio::before,#registro::before,#catalogo::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(200,119,58,.2),transparent);
+}
+
+.sec-head{text-align:center;margin-bottom:52px}
+
+/* Carousel — scroll-snap, no JS drag needed */
+.car-outer{
+  overflow-x:auto;overflow-y:visible;
+  scroll-snap-type:x mandatory;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:none;
+  padding:4px 20px 20px;
+  mask-image:linear-gradient(90deg,transparent,black 4%,black 96%,transparent);
+}
+.car-outer::-webkit-scrollbar{display:none}
+
+.car-track{
+  display:flex;gap:16px;
+  width:max-content;
+}
+
+/* Dir card */
+.dir-card{
+  width:256px;flex-shrink:0;
+  scroll-snap-align:start;
+  background:var(--bg2);border:1px solid var(--line);
+  border-radius:var(--r-lg);padding:22px;
+  transition:border-color var(--t),transform var(--t),box-shadow var(--t);
+  cursor:pointer;
+}
+.dir-card:hover{
+  border-color:rgba(200,119,58,.3);
+  transform:translateY(-5px);
+  box-shadow:0 16px 40px rgba(0,0,0,.4),var(--shadow-glow,0 0 30px rgba(200,119,58,.1));
+}
+.dir-card-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px}
+.dir-ava{
+  width:50px;height:50px;border-radius:14px;
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--fd);font-weight:800;font-size:17px;color:#fff;
+}
+.dir-name{font-family:var(--fd);font-size:15px;font-weight:700;color:var(--cream);margin-bottom:2px}
+.dir-spec{font-size:12px;color:var(--c-lt);font-weight:600;margin-bottom:3px}
+.dir-zone{font-size:11px;color:var(--muted2);display:flex;align-items:center;gap:3px}
+.dir-tags{display:flex;flex-wrap:wrap;gap:5px;margin:12px 0}
+.dir-tag{
+  font-size:10px;color:var(--muted);
+  background:rgba(255,255,255,.04);border:1px solid var(--line);
+  padding:3px 9px;border-radius:100px;
+}
+.dir-foot{
+  display:flex;align-items:center;justify-content:space-between;
+  padding-top:12px;border-top:1px solid var(--line);margin-top:4px;
+}
+.dir-rating{display:flex;align-items:center;gap:5px;font-size:12px;font-weight:600;color:var(--cream)}
+.stars{color:var(--c);letter-spacing:1px;font-size:11px}
+
+/* Carousel controls */
+.car-controls{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:28px}
+.car-btn{
+  width:40px;height:40px;border-radius:50%;
+  background:var(--bg2);border:1px solid var(--line);
+  color:var(--cream);font-size:16px;
+  display:flex;align-items:center;justify-content:center;
+  transition:var(--t);
+}
+.car-btn:hover{border-color:rgba(200,119,58,.4);color:var(--c-lt)}
+.car-dots{display:flex;gap:5px;align-items:center}
+.car-dot{width:5px;height:5px;border-radius:3px;background:var(--muted2);transition:var(--t);cursor:pointer}
+.car-dot.on{background:var(--c);width:18px}
+
+/* ─── SECTION: REGISTRO ──────────────────────── */
+#registro{padding:96px 0;position:relative}
+
+.reg-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
+
+/* Left */
+.reg-h2{
+  font-family:var(--fd);font-size:clamp(22px,3.5vw,36px);
+  font-weight:800;letter-spacing:-.025em;line-height:1.15;
+  color:var(--cream);margin-bottom:18px;
+}
+.reg-h2 span{color:var(--c)}
+
+.reg-p{font-size:15px;color:var(--muted);line-height:1.7;margin-bottom:32px}
+
+.benefits{display:flex;flex-direction:column;gap:14px;margin-bottom:32px}
+.benefit{display:flex;gap:12px;align-items:flex-start}
+.benefit-ico{
+  width:34px;height:34px;border-radius:10px;flex-shrink:0;
+  background:rgba(200,119,58,.08);border:1px solid rgba(200,119,58,.18);
+  display:flex;align-items:center;justify-content:center;font-size:15px;margin-top:1px;
+}
+.benefit-body strong{display:block;font-size:13px;font-weight:600;color:var(--cream);margin-bottom:1px}
+.benefit-body span{font-size:11px;color:var(--muted2)}
+
+.trust-pills{display:flex;flex-wrap:wrap;gap:8px}
+.trust-pill{
+  display:flex;align-items:center;gap:6px;
+  font-size:11px;font-weight:500;color:var(--muted);
+  background:rgba(255,255,255,.03);border:1px solid var(--line);
+  padding:5px 12px;border-radius:100px;
+}
+.trust-pill::before{content:'✓';color:#5fc990;font-weight:700;font-size:10px}
+
+/* Form card */
+.form-card{
+  background:var(--bg2);border:1px solid var(--line);
+  border-radius:var(--r-lg);padding:32px;
+  position:relative;overflow:hidden;
+}
+.form-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,var(--g),var(--c));
+}
+.form-card-title{font-family:var(--fd);font-size:18px;font-weight:700;margin-bottom:4px}
+.form-card-sub{font-size:12px;color:var(--muted2);margin-bottom:24px}
+
+.f-group{margin-bottom:16px}
+.f-label{
+  display:block;font-size:11px;font-weight:600;
+  letter-spacing:.06em;text-transform:uppercase;
+  color:var(--muted);margin-bottom:7px;
+}
+.f-input,.f-select{
+  width:100%;padding:12px 15px;
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(255,255,255,.09);border-radius:10px;
+  font-size:14px;color:var(--cream);
+  transition:border-color var(--t),background var(--t),box-shadow var(--t);
+  -webkit-appearance:none;appearance:none;
+}
+.f-input::placeholder{color:var(--muted2)}
+.f-input:focus,.f-select:focus{
+  outline:none;border-color:rgba(200,119,58,.45);
+  background:rgba(200,119,58,.04);
+  box-shadow:0 0 0 3px rgba(200,119,58,.1);
+}
+/* Error state */
+.f-input.error,.f-select.error{border-color:rgba(220,60,60,.5);box-shadow:0 0 0 3px rgba(220,60,60,.08)}
+
+.f-select{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='7'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23C8773A' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 13px center;
+  padding-right:36px;cursor:pointer;
+}
+.f-select option{background:var(--bg2)}
+
+.f-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+
+.f-submit{width:100%;padding:15px;font-size:14px;margin-top:6px}
+
+.f-msg{
+  display:none;border-radius:10px;padding:12px 16px;
+  font-size:13px;margin-top:12px;align-items:flex-start;gap:10px;line-height:1.5;
+}
+.f-msg.ok{display:flex;background:rgba(42,92,69,.15);border:1px solid rgba(42,92,69,.35);color:#5fc990}
+.f-msg.err{display:flex;background:rgba(220,60,60,.1);border:1px solid rgba(220,60,60,.3);color:#e07a7a}
+
+/* ─── SECTION: CATÁLOGO ──────────────────────── */
+#catalogo{padding:96px 0;position:relative}
+
+.filters{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:36px}
+.f-btn{
+  padding:8px 16px;border-radius:100px;font-size:12px;font-weight:600;
+  background:rgba(255,255,255,.03);border:1px solid var(--line);
+  color:var(--muted);transition:var(--t);letter-spacing:.01em;
+}
+.f-btn:hover,.f-btn.on{
+  background:rgba(200,119,58,.1);border-color:rgba(200,119,58,.3);color:var(--c-lt)
+}
+.f-search{position:relative;margin-left:auto}
+.f-search input{
+  background:rgba(255,255,255,.03);border:1px solid var(--line);
+  border-radius:100px;padding:8px 16px 8px 36px;
+  font-size:13px;color:var(--cream);width:190px;
+  transition:border-color var(--t),width var(--t);
+}
+.f-search input::placeholder{color:var(--muted2)}
+.f-search input:focus{outline:none;border-color:rgba(200,119,58,.4);width:230px}
+.f-search::before{
+  content:'';position:absolute;left:13px;top:50%;transform:translateY(-50%);
+  width:13px;height:13px;pointer-events:none;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='rgba(242,237,228,.3)' stroke-width='2.5' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='M21 21l-4.35-4.35'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+
+/* Profile card */
+.cat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(268px,1fr));gap:16px}
+
+.p-card{
+  background:var(--bg2);border:1px solid var(--line);
+  border-radius:var(--r-lg);overflow:hidden;
+  transition:border-color var(--t),transform var(--t),box-shadow var(--t);
+  cursor:pointer;
+  animation:card-in .35s var(--ease) both;
+}
+@keyframes card-in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.p-card:hover{border-color:rgba(200,119,58,.28);transform:translateY(-4px);box-shadow:0 14px 36px rgba(0,0,0,.38)}
+
+.p-banner{height:6px}
+.p-body{padding:20px}
+.p-head{display:flex;gap:12px;align-items:flex-start;margin-bottom:14px}
+.p-ava{
+  width:52px;height:52px;border-radius:13px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--fd);font-weight:800;font-size:18px;color:#fff;
+}
+.p-name{font-family:var(--fd);font-size:15px;font-weight:700;color:var(--cream);margin-bottom:2px}
+.p-spec{font-size:12px;color:var(--c-lt);font-weight:600;margin-bottom:3px}
+.p-zone{font-size:11px;color:var(--muted2);display:flex;align-items:center;gap:3px}
+.p-srvs{font-size:12px;color:var(--muted);line-height:1.55;margin-bottom:14px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.p-foot{display:flex;align-items:center;justify-content:space-between;padding-top:12px;border-top:1px solid var(--line)}
+.p-rating{display:flex;align-items:center;gap:4px;font-size:12px;font-weight:600;color:var(--cream)}
+.p-wa{
+  display:inline-flex;align-items:center;gap:5px;
+  font-size:11px;font-weight:600;color:#25D366;
+  background:rgba(37,211,102,.08);border:1px solid rgba(37,211,102,.2);
+  padding:6px 12px;border-radius:100px;transition:var(--t);
+}
+.p-wa:hover{background:rgba(37,211,102,.15);transform:translateY(-1px)}
+
+.no-res{
+  grid-column:1/-1;text-align:center;padding:64px 20px;
+  color:var(--muted2);font-size:14px;
+}
+
+/* ─── MODAL ──────────────────────────────────── */
+.modal-bg{
+  display:none;position:fixed;inset:0;z-index:900;
+  background:rgba(8,10,14,.8);backdrop-filter:blur(10px);
+  align-items:center;justify-content:center;padding:20px;
+}
+.modal-bg.open{display:flex}
+.modal{
+  background:var(--bg2);border:1px solid rgba(200,119,58,.22);
+  border-radius:var(--r-lg);width:100%;max-width:460px;
+  padding:28px;position:relative;
+  max-height:90svh;overflow-y:auto;
+  animation:modal-in .28s var(--ease) both;
+}
+.modal::-webkit-scrollbar{width:4px}
+.modal::-webkit-scrollbar-thumb{background:var(--line);border-radius:2px}
+@keyframes modal-in{from{opacity:0;transform:scale(.94) translateY(8px)}to{opacity:1;transform:scale(1) translateY(0)}}
+
+.modal::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,var(--c),var(--c-lt));border-radius:var(--r-lg) var(--r-lg) 0 0;
+}
+.modal-close{
+  position:absolute;top:14px;right:14px;
+  width:30px;height:30px;border-radius:50%;
+  background:rgba(255,255,255,.06);border:1px solid var(--line);
+  color:var(--cream);font-size:14px;
+  display:flex;align-items:center;justify-content:center;
+  transition:var(--t);
+}
+.modal-close:hover{background:rgba(220,60,60,.12);border-color:rgba(220,60,60,.3)}
+
+.modal-top{display:flex;gap:16px;margin-bottom:22px;align-items:flex-start}
+.modal-ava{
+  width:64px;height:64px;border-radius:16px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--fd);font-weight:800;font-size:22px;color:#fff;
+  box-shadow:0 8px 22px rgba(0,0,0,.3);
+}
+.modal-name{font-family:var(--fd);font-size:20px;font-weight:800;margin-bottom:3px}
+.modal-spec{font-size:13px;color:var(--c-lt);margin-bottom:8px}
+
+.modal-section{
+  font-size:10px;letter-spacing:.15em;text-transform:uppercase;
+  color:var(--muted2);margin:18px 0 7px;font-weight:700;
+}
+.modal-text{font-size:14px;color:rgba(242,237,228,.65);line-height:1.65}
+.modal-rating{
+  display:flex;align-items:center;gap:8px;
+  padding:12px 16px;background:var(--glass);border:1px solid var(--line);
+  border-radius:10px;margin-top:18px;
+}
+.modal-r-num{font-family:var(--fd);font-size:17px;font-weight:800;color:var(--cream)}
+.modal-r-label{font-size:12px;color:var(--muted2)}
+
+.modal-foot{display:flex;gap:10px;margin-top:22px}
+.modal-foot .btn{flex:1;justify-content:center}
+
+/* ─── FOOTER ─────────────────────────────────── */
+footer{background:var(--bg2);border-top:1px solid var(--border2);padding:52px 0 28px}
+
+.foot-top{
+  display:grid;grid-template-columns:2fr 1fr 1fr;gap:48px;
+  padding-bottom:40px;border-bottom:1px solid var(--border2);margin-bottom:24px;
+}
+.foot-brand-logo{
+  font-family:var(--font-d);font-size:26px;font-weight:900;margin-bottom:5px;
+  background:linear-gradient(135deg,var(--cream),var(--c-lt),var(--c));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.foot-brand-tag{
+  font-family:var(--font-m);font-size:9px;color:var(--muted2);
+  letter-spacing:2px;text-transform:uppercase;margin-bottom:12px;
+}
+.foot-brand-desc{font-size:13px;color:var(--muted);line-height:1.7;max-width:280px}
+
+.foot-social{display:flex;gap:8px;margin-top:18px}
+.f-social-btn{
+  width:36px;height:36px;border-radius:var(--r);
+  background:var(--surf);border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;font-size:15px;
+  transition:background var(--t),border-color var(--t),transform var(--t);
+  color:var(--cream);
+}
+.f-social-btn:hover{background:var(--c);border-color:var(--c);transform:translateY(-2px)}
+
+.foot-col-title{
+  font-family:var(--font-m);font-size:11px;font-weight:700;
+  letter-spacing:2px;color:var(--cream);text-transform:uppercase;margin-bottom:16px;
+}
+.foot-links{display:flex;flex-direction:column;gap:10px}
+.foot-links a{font-size:13px;color:var(--muted);transition:color .2s}
+.foot-links a:hover{color:var(--c)}
+
+.foot-bottom{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+}
+.foot-copy{font-family:var(--font-m);font-size:11px;color:var(--muted2)}
+.foot-seal{font-family:var(--font-m);font-size:11px;color:var(--c);letter-spacing:1px}
+
+/* ─── FLOATING WA ────────────────────────────── */
+.wa-float{
+  position:fixed;bottom:24px;right:24px;z-index:900;
+  display:flex;flex-direction:column;align-items:flex-end;gap:10px;
+}
+.wa-tooltip{
+  background:var(--bg3);border:1px solid var(--border);
+  border-radius:var(--r);padding:9px 14px;
+  font-size:12px;font-family:var(--font-m);color:var(--cream);
+  white-space:nowrap;box-shadow:var(--shadow);
+  opacity:0;transform:translateX(8px);
+  transition:opacity .25s ease, transform .25s ease;
+  pointer-events:none;
+}
+.wa-float:hover .wa-tooltip{opacity:1;transform:none}
+.wa-btn{
+  width:58px;height:58px;border-radius:50%;background:var(--wa);
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 4px 18px rgba(37,211,102,.4);
+  transition:transform .25s ease, box-shadow .25s ease;
+  position:relative;
+}
+.wa-btn:hover{transform:scale(1.1);box-shadow:0 8px 28px rgba(37,211,102,.5)}
+.wa-ring{
+  position:absolute;inset:-5px;border-radius:50%;
+  border:2px solid var(--wa);
+  animation:wa-ring-pulse 2.8s ease infinite;
+  will-change:transform,opacity;
+}
+@keyframes wa-ring-pulse{
+  0%{opacity:.6;transform:scale(1)}
+  70%{opacity:0;transform:scale(1.35)}
+  100%{opacity:0;transform:scale(1.35)}
+}
+.wa-btn svg{width:28px;height:28px;fill:#fff}
+
+/* ─── SCROLL REVEAL ──────────────────────────── */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.reveal.v{opacity:1;transform:none}
+.reveal.d1{transition-delay:.08s}
+.reveal.d2{transition-delay:.16s}
+.reveal.d3{transition-delay:.24s}
+
+/* ─── navbar extra ───────────────────────────── */
+
+/* ─── gate layer ─────────────────────────────── */
+#gateLayer{
+  display:none;position:fixed;inset:0;z-index:1100;
+  background:rgba(8,10,14,.85);backdrop-filter:blur(12px);
+  align-items:center;justify-content:center;padding:20px;
+}
+#gateLayer.open{display:flex}
+.gate-box{
+  background:var(--bg2);border:1px solid var(--border);
+  border-radius:var(--r-lg);padding:32px;width:100%;max-width:360px;
+  animation:modal-in .25s var(--ease) both;
+  position:relative;
+}
+.gate-box::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,var(--c),var(--c-lt));
+  border-radius:var(--r-lg) var(--r-lg) 0 0;
+}
+.gate-heading{
+  font-family:var(--font-d);font-size:20px;font-weight:800;
+  margin-bottom:6px;
+}
+.gate-sub{font-size:12px;color:var(--muted2);margin-bottom:24px;font-family:var(--font-m)}
+.gate-key{
+  width:100%;padding:12px 15px;background:rgba(255,255,255,.04);
+  border:1px solid rgba(255,255,255,.09);border-radius:10px;
+  font-size:14px;color:var(--cream);margin-bottom:12px;
+  transition:border-color var(--t),box-shadow var(--t);
+  letter-spacing:.1em;
+}
+.gate-key:focus{outline:none;border-color:rgba(200,119,58,.45);box-shadow:0 0 0 3px rgba(200,119,58,.1)}
+.gate-key.shake{animation:shake .35s ease}
+@keyframes shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.gate-note{font-size:11px;color:#e07a7a;margin-bottom:12px;display:none;font-family:var(--font-m)}
+.gate-note.show{display:block}
+.gate-row{display:flex;gap:10px}
+.gate-row .btn{flex:1;justify-content:center;padding:12px}
+
+/* ─── section overlay ────────────────────────── */
+#sectionLayer{
+  display:none;position:fixed;inset:0;z-index:1050;
+  background:rgba(8,10,14,.92);backdrop-filter:blur(16px);
+  flex-direction:column;
+}
+#sectionLayer.open{display:flex}
+
+.layer-top{
+  height:56px;flex-shrink:0;
+  display:flex;align-items:center;gap:12px;
+  padding:0 20px;
+  background:var(--bg2);border-bottom:1px solid var(--border2);
+}
+.layer-brand{
+  font-family:var(--font-d);font-size:17px;font-weight:900;
+  background:linear-gradient(135deg,var(--cream),var(--c-lt),var(--c));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  margin-right:6px;
+}
+.layer-tag{font-family:var(--font-m);font-size:9px;letter-spacing:2px;color:var(--muted2);text-transform:uppercase}
+.layer-top-actions{display:flex;gap:8px;margin-left:auto;align-items:center}
+.layer-tbtn{
+  display:flex;align-items:center;gap:6px;
+  padding:7px 14px;border-radius:100px;font-size:12px;font-weight:600;
+  background:var(--surf);border:1px solid var(--border);color:var(--muted);
+  transition:var(--t);font-family:var(--font-m);
+}
+.layer-tbtn:hover{color:var(--cream);border-color:var(--border);background:var(--bg3)}
+.layer-tbtn.danger:hover{color:#e07a7a;border-color:rgba(220,60,60,.3);background:rgba(220,60,60,.08)}
+.layer-dismiss{
+  width:32px;height:32px;border-radius:50%;
+  background:rgba(255,255,255,.05);border:1px solid var(--border);
+  color:var(--cream);font-size:16px;
+  display:flex;align-items:center;justify-content:center;
+  transition:var(--t);margin-left:4px;
+}
+.layer-dismiss:hover{background:rgba(220,60,60,.12);border-color:rgba(220,60,60,.3)}
+
+.layer-body{
+  flex:1;display:grid;grid-template-columns:340px 1fr;
+  overflow:hidden;
+}
+
+/* Left list */
+.layer-index{
+  display:flex;flex-direction:column;
+  border-right:1px solid var(--border2);
+  background:var(--bg2);overflow:hidden;
+}
+.layer-index-head{
+  padding:14px 16px;border-bottom:1px solid var(--border2);
+  display:flex;flex-direction:column;gap:10px;flex-shrink:0;
+}
+.adm-count{font-family:var(--font-m);font-size:10px;color:var(--muted2);letter-spacing:1px;text-transform:uppercase}
+.layer-sw{position:relative}
+.layer-sq{
+  width:100%;padding:9px 12px 9px 34px;
+  background:rgba(255,255,255,.04);border:1px solid var(--border2);
+  border-radius:10px;font-size:13px;color:var(--cream);
+  transition:border-color var(--t);
+}
+.layer-sq:focus{outline:none;border-color:rgba(200,119,58,.4)}
+.layer-sw::before{
+  content:'';position:absolute;left:11px;top:50%;transform:translateY(-50%);
+  width:13px;height:13px;pointer-events:none;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='rgba(242,237,228,.25)' stroke-width='2.5' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='M21 21l-4.35-4.35'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+.layer-cf{
+  display:flex;gap:5px;flex-wrap:nowrap;overflow-x:auto;
+  scrollbar-width:none;padding-bottom:2px;
+}
+.layer-cf::-webkit-scrollbar{display:none}
+.layer-cfb{
+  flex-shrink:0;padding:5px 10px;border-radius:100px;font-size:10px;font-weight:700;
+  background:rgba(255,255,255,.03);border:1px solid var(--border2);color:var(--muted2);
+  transition:var(--t);font-family:var(--font-m);letter-spacing:.5px;
+}
+.layer-cfb:hover,.layer-cfb.on{background:rgba(200,119,58,.1);border-color:rgba(200,119,58,.3);color:var(--c-lt)}
+
+.layer-list{flex:1;overflow-y:auto;padding:8px}
+.layer-list::-webkit-scrollbar{width:4px}
+.layer-list::-webkit-scrollbar-thumb{background:var(--line);border-radius:2px}
+
+.layer-row{
+  display:flex;align-items:center;gap:10px;
+  padding:10px 12px;border-radius:10px;cursor:pointer;
+  border:1px solid transparent;
+  transition:background var(--t),border-color var(--t);
+  margin-bottom:4px;
+}
+.layer-row:hover{background:rgba(255,255,255,.04)}
+.layer-row.active{background:rgba(200,119,58,.08);border-color:rgba(200,119,58,.2)}
+.layer-row-ava{
+  width:38px;height:38px;border-radius:10px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-d);font-weight:700;font-size:13px;color:#fff;
+}
+.layer-row-name{font-size:13px;font-weight:600;color:var(--cream);margin-bottom:1px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:180px;}
+.layer-row-cat{font-size:10px;color:var(--muted2);font-family:var(--font-m)}
+.layer-row-badges{display:flex;gap:4px;margin-left:auto;flex-shrink:0}
+.layer-score{
+  font-size:10px;color:var(--c);background:rgba(200,119,58,.1);
+  padding:2px 5px;border-radius:5px;font-family:var(--font-m);font-weight:700;
+}
+.layer-score.dest{color:#f59e0b;background:rgba(245,158,11,.12)}
+.layer-new{
+  margin:8px;padding:11px;border-radius:10px;
+  background:rgba(200,119,58,.08);border:1px dashed rgba(200,119,58,.3);
+  color:var(--c-lt);font-size:13px;font-weight:600;
+  display:flex;align-items:center;justify-content:center;gap:6px;
+  transition:var(--t);flex-shrink:0;
+}
+.layer-new:hover{background:rgba(200,119,58,.14);border-style:solid}
+
+/* Right form */
+.layer-detail{
+  overflow-y:auto;padding:28px 32px;background:var(--bg);
+}
+.layer-detail::-webkit-scrollbar{width:5px}
+.layer-detail::-webkit-scrollbar-thumb{background:var(--line);border-radius:2px}
+.layer-detail-title{
+  font-family:var(--font-d);font-size:22px;font-weight:800;
+  margin-bottom:4px;
+}
+.layer-detail-sub{font-size:12px;color:var(--muted2);margin-bottom:24px;font-family:var(--font-m)}
+
+.layer-fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.layer-fields .full{grid-column:1/-1}
+.layer-fl{
+  display:block;font-size:10px;font-weight:700;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--muted2);margin-bottom:6px;font-family:var(--font-m);
+}
+.layer-fi,.layer-fs,.layer-ft{
+  width:100%;padding:11px 14px;
+  background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);
+  border-radius:10px;font-size:13px;color:var(--cream);
+  transition:border-color var(--t),box-shadow var(--t);
+  -webkit-appearance:none;
+}
+.layer-ft{height:80px;resize:vertical;font-size:13px;line-height:1.5}
+.layer-fi::placeholder,.layer-ft::placeholder{color:var(--muted2)}
+.layer-fi:focus,.layer-fs:focus,.layer-ft:focus{
+  outline:none;border-color:rgba(200,119,58,.45);box-shadow:0 0 0 3px rgba(200,119,58,.1)
+}
+.layer-fi.err,.layer-fs.err{border-color:rgba(220,60,60,.5)}
+.layer-fs{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='7'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23C8773A' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 12px center;
+  padding-right:34px;cursor:pointer;
+}
+.layer-fs option{background:var(--bg2)}
+
+.layer-toggle-row{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:12px 14px;background:rgba(255,255,255,.03);
+  border:1px solid var(--border2);border-radius:10px;
+}
+.layer-toggle-label{font-size:13px;font-weight:500;color:var(--cream)}
+.layer-toggle-sub{font-size:11px;color:var(--muted2)}
+.layer-toggle{position:relative;width:40px;height:22px;flex-shrink:0}
+.layer-toggle input{opacity:0;width:0;height:0}
+.layer-toggle-slider{
+  position:absolute;inset:0;border-radius:11px;
+  background:rgba(255,255,255,.1);border:1px solid var(--border);
+  cursor:pointer;transition:background var(--t),border-color var(--t);
+}
+.layer-toggle-slider::before{
+  content:'';position:absolute;width:16px;height:16px;border-radius:50%;
+  top:2px;left:2px;background:#fff;transition:transform var(--t),opacity var(--t);
+  opacity:.5;
+}
+.layer-toggle input:checked+.layer-toggle-slider{background:rgba(200,119,58,.5);border-color:rgba(200,119,58,.6)}
+.layer-toggle input:checked+.layer-toggle-slider::before{transform:translateX(18px);opacity:1}
+
+.layer-fields-actions{
+  grid-column:1/-1;display:flex;gap:10px;
+  padding-top:18px;border-top:1px solid var(--border2);margin-top:4px;
+}
+.layer-fields-actions .btn{padding:12px 24px;font-size:13px}
+.layer-remove-btn{
+  margin-left:auto;padding:12px 18px;border-radius:100px;
+  font-size:12px;font-weight:700;font-family:var(--fd);
+  color:#e07a7a;background:rgba(220,60,60,.08);border:1px solid rgba(220,60,60,.2);
+  transition:var(--t);display:flex;align-items:center;gap:6px;
+}
+.layer-remove-btn:hover{background:rgba(220,60,60,.16);border-color:rgba(220,60,60,.4)}
+
+.layer-placeholder{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  height:100%;gap:12px;color:var(--muted2);text-align:center;padding:40px;
+}
+.layer-placeholder-icon{font-size:40px;opacity:.4}
+.layer-placeholder p{font-size:13px;line-height:1.6;max-width:260px}
+
+/* ─── TOAST ──────────────────────────────────── */
+#toastContainer{
+  position:fixed;top:72px;right:20px;z-index:2000;
+  display:flex;flex-direction:column;gap:8px;pointer-events:none;
+}
+.toast{
+  display:flex;align-items:center;gap:10px;
+  padding:12px 16px;border-radius:10px;
+  font-size:13px;font-weight:500;
+  background:var(--bg3);border:1px solid var(--border);
+  box-shadow:0 8px 28px rgba(0,0,0,.4);
+  pointer-events:auto;
+  animation:toast-in .3s var(--ease) both;
+  max-width:280px;
+}
+@keyframes toast-in{from{opacity:0;transform:translateX(20px)}to{opacity:1;transform:none}}
+.toast-out{animation:toast-out .25s var(--ease) both}
+@keyframes toast-out{to{opacity:0;transform:translateX(20px)}}
+.toast.ok{border-color:rgba(42,92,69,.4);color:#5fc990}
+.toast.err{border-color:rgba(220,60,60,.3);color:#e07a7a}
+.toast.info{border-color:rgba(200,119,58,.3);color:var(--c-lt)}
+
+/* ─── responsive overlay ─── */
+@media(max-width:780px){
+  /* Header — compacto */
+  .layer-top{padding:0 12px;gap:8px;height:52px}
+  .layer-tag{display:none}
+  .layer-tbtn span{display:none} /* solo iconos */
+  .layer-tbtn{padding:7px 10px;font-size:11px}
+
+  /* Body — single view, cambia con JS */
+  .layer-body{
+    grid-template-columns:1fr;
+    grid-template-rows:1fr;
+    position:relative;
+    overflow:hidden;
+  }
+
+  /* Lista ocupa todo, se oculta cuando hay form activo */
+  .layer-index{
+    position:absolute;inset:0;
+    border-right:none;
+    transform:translateX(0);
+    transition:transform .3s var(--ease);
+    z-index:2;
+  }
+  .layer-index.slide-out{
+    transform:translateX(-100%);
+    pointer-events:none;
+  }
+
+  /* Form ocupa todo, empieza fuera de pantalla */
+  .layer-detail{
+    position:absolute;inset:0;
+    padding:20px 16px;
+    transform:translateX(100%);
+    transition:transform .3s var(--ease);
+    z-index:1;
+    background:var(--bg2);
+  }
+  .layer-detail.slide-in{
+    transform:translateX(0);
+    z-index:3;
+  }
+
+  /* Botón volver dentro del form */
+  .layer-nav-back{
+    display:flex;align-items:center;gap:8px;
+    font-size:13px;font-weight:600;color:var(--muted);
+    margin-bottom:20px;padding:8px 0;
+    transition:color var(--t);
+  }
+  .layer-nav-back:hover{color:var(--cream)}
+
+  /* Form de 1 columna */
+  .layer-fields{grid-template-columns:1fr}
+  .layer-fields .full{grid-column:1}
+
+  /* Actions en columna */
+  .layer-fields-actions{flex-wrap:wrap}
+  .layer-remove-btn{margin-left:0;width:100%;justify-content:center}
+}
+
+@media(max-width:480px){
+  .layer-top-actions .layer-tbtn:not(:last-child):not(.danger){display:none}
+  .layer-brand{font-size:14px}
+}
+
+/* ─── RESPONSIVE ─────────────────────────────── */
+@media(max-width:900px){
+  .nav-links,.nav-actions{display:none}
+  .nav-ham{display:flex}
+
+  .reg-grid{grid-template-columns:1fr;gap:40px}
+  .foot-top{grid-template-columns:1fr 1fr}
+  .foot-top>.foot-brand-wrap{grid-column:1/-1}
+}
+
+@media(max-width:640px){
+  .trust-strip{border-radius:var(--r-lg);justify-content:flex-start}
+  .trust-item{border-right:none;border-bottom:1px solid var(--line);width:100%;padding:10px 16px}
+  .trust-item:last-child{border-bottom:none}
+  .hero-ctas .btn{width:100%;max-width:320px}
+  .hero-ctas{flex-direction:column;align-items:center}
+  .f-row{grid-template-columns:1fr}
+  .filters{flex-direction:column;align-items:flex-start}
+  .f-search{margin-left:0;width:100%}
+  .f-search input,.f-search input:focus{width:100%}
+  .cat-grid{grid-template-columns:1fr}
+  .modal-foot{flex-direction:column}
+  .foot-top{grid-template-columns:1fr}
+  .foot-bottom{flex-direction:column;gap:14px;text-align:center}
+}
+
+/* ─── SKELETON LOADER ────────────────────────── */
+@keyframes shimmer{
+  0%{background-position:200% 0}
+  100%{background-position:-200% 0}
+}
+.skel{
+  background:linear-gradient(90deg,var(--bg2) 25%,var(--bg3) 50%,var(--bg2) 75%);
+  background-size:200% 100%;
+  animation:shimmer 1.5s infinite;
+  border-radius:var(--r);
+}
+.skel-card{
+  width:256px;flex-shrink:0;
+  background:var(--bg2);border:1px solid var(--line);
+  border-radius:var(--r-lg);padding:22px;
+  display:flex;flex-direction:column;gap:10px;
+}
+.skel-card .skel-ava{width:50px;height:50px;border-radius:14px}
+.skel-card .skel-ln{height:10px;border-radius:5px}
+.skel-card .skel-ln.w80{width:80%}
+.skel-card .skel-ln.w55{width:55%}
+.skel-card .skel-ln.w65{width:65%}
+.skel-pgrid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(268px,1fr));gap:16px;
+}
+.skel-pcard{
+  background:var(--bg2);border:1px solid var(--line);
+  border-radius:var(--r-lg);padding:20px;
+  display:flex;flex-direction:column;gap:10px;
+}
+.skel-pcard .skel-ava{width:52px;height:52px;border-radius:13px}
+.skel-pcard .skel-banner{width:100%;height:6px;border-radius:3px;margin-bottom:4px}
+
+/* ─── BADGE PENDIENTE ────────────────────────── */
+.badge-pending{
+  background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.32);
+  color:#f59e0b;font-size:9px;font-weight:700;letter-spacing:.1em;
+  text-transform:uppercase;padding:3px 8px;border-radius:100px;
+  display:inline-flex;align-items:center;gap:4px;
+}
+.layer-pending-dot{
+  width:6px;height:6px;border-radius:50%;background:#f59e0b;flex-shrink:0;
+}
+
+/* ─── HERO CTA HIERARCHY ─────────────────────── */
+.btn-hero-primary{
+  background:linear-gradient(135deg,var(--c),var(--c-lt));
+  color:#fff;box-shadow:0 6px 28px rgba(200,119,58,.38);
+  padding:16px 32px;font-size:15px;
+}
+.btn-hero-primary:hover{transform:translateY(-2px);box-shadow:0 10px 38px rgba(200,119,58,.52)}
+.btn-hero-secondary{
+  background:rgba(42,92,69,.12);border:1px solid rgba(42,92,69,.4);
+  color:#5fc990;padding:16px 28px;font-size:14px;
+}
+.btn-hero-secondary:hover{background:rgba(42,92,69,.2);border-color:rgba(42,92,69,.6);transform:translateY(-2px)}
+.btn-hero-secondary .badge-free{
+  background:rgba(42,92,69,.25);border:1px solid rgba(95,201,144,.3);
+  color:#5fc990;font-size:9px;font-weight:800;letter-spacing:.12em;
+  text-transform:uppercase;padding:2px 7px;border-radius:100px;margin-left:4px;
+}
+
+/* ─── TRUST STRIP LIVE COUNT ─────────────────── */
+.trust-live{
+  font-family:var(--font-m);font-weight:700;color:var(--c-lt);
+  font-size:13px;
+}
+
+/* ─── SECTION REGISTRO CALLOUT ───────────────── */
+.reg-callout{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(42,92,69,.1);border:1px solid rgba(42,92,69,.3);
+  border-radius:100px;padding:8px 16px;
+  font-size:12px;font-weight:600;color:#5fc990;
+  margin-bottom:22px;font-family:var(--font-m);letter-spacing:.03em;
+}
+.reg-callout-dot{width:7px;height:7px;border-radius:50%;background:#5fc990;animation:pulse-dot 2s ease infinite}
+@keyframes pulse-dot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.7)}}
+</style>
+</head>
+<body>
+
+<!-- ─── NAV ─── -->
+<nav id="nav">
+  <div class="wrap">
+    <div class="nav-row">
+      <a href="#hero" class="nav-logo">
+        MAESTO
+        <small>Servicios verificados</small>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#directorio">Especialistas</a></li>
+        <li><a href="#catalogo">Ver catálogo</a></li>
+        <li><a href="#registro">Soy maestro</a></li>
+      </ul>
+      <div style="flex:1"></div>
+      <button id="cfgBtn" title="Configuración" aria-label="Configuración" style="position:static;width:auto;height:auto;border-radius:100px;background:transparent;border:1px solid var(--border2);color:var(--muted2);font-size:13px;padding:7px 14px;display:flex;align-items:center;gap:6px;transition:color var(--t),border-color var(--t),background var(--t);font-family:var(--font-m);letter-spacing:.5px;margin-right:10px;">⚙</button>
+      <div class="nav-actions">
+        <a href="#catalogo" class="btn btn-outline">Buscar maestro</a>
+        <a href="#registro" class="btn btn-primary">Soy maestro — gratis</a>
+      </div>
+      <button class="nav-ham" id="navHam" aria-label="Menú" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<div class="mob-menu" id="mobMenu">
+  <a href="#directorio" class="mob-link">Especialistas</a>
+  <a href="#catalogo" class="mob-link">Ver catálogo</a>
+  <a href="#registro" class="mob-link">Soy maestro</a>
+  <div class="mob-ctas">
+    <a href="#catalogo" class="btn btn-primary mob-link">Buscar un maestro ahora</a>
+    <a href="#registro" class="btn btn-outline mob-link">Soy maestro — 3 meses gratis</a>
+  </div>
+</div>
+
+<!-- ─── HERO ─── -->
+<section id="hero">
+  <div class="hero-orb hero-orb-1"></div>
+  <div class="hero-orb hero-orb-2"></div>
+  <div class="hero-grid"></div>
+
+  <div class="wrap" style="width:100%">
+    <div class="hero-content">
+      <div class="eyebrow">Santiago de Chile · Servicios verificados</div>
+
+      <h1 class="hero-h1">
+        ¿Necesitas un maestro <em>hoy?</em>
+      </h1>
+
+      <p class="hero-p">
+        Gasfiter, electricista, pintor y más.<br>
+        Verificados. Con historial. Directo a su WhatsApp.<br>
+        Sin app, sin registro, sin intermediarios.
+      </p>
+
+      <div class="hero-ctas">
+        <a href="#catalogo" class="btn btn-hero-primary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+          Buscar un maestro ahora
+        </a>
+        <a href="#registro" class="btn btn-hero-secondary">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+          Soy maestro
+          <span class="badge-free">3 meses gratis</span>
+        </a>
+      </div>
+
+      <!-- Trust strip con conteo dinámico desde Firestore -->
+      <div class="trust-strip">
+        <div class="trust-item">
+          <span class="trust-icon">✦</span>
+          <span class="trust-live" id="trustCount">—</span>
+          <span>maestros activos</span>
+        </div>
+        <div class="trust-item"><span class="trust-icon">📲</span> Contacto directo</div>
+        <div class="trust-item"><span class="trust-icon">🔒</span> Gratis para el cliente</div>
+      </div>
+    </div>
+
+    <!-- Ticker de maestros activos -->
+    <div class="ticker-wrap" id="tickerWrap" style="margin-top:48px">
+      <div class="ticker" id="ticker"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── DIRECTORIO ─── -->
+<section id="directorio">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2 class="sec-title">Especialistas <em>verificados</em></h2>
+      <p class="sec-sub">Haz clic en cualquier perfil para ver su ficha completa y contactarlo directo.</p>
+    </div>
+  </div>
+
+  <div class="car-outer reveal d1" id="carOuter">
+    <div class="car-track" id="carTrack">
+      <!-- Skeletons mientras carga Firestore -->
+      <div class="skel-card"><div class="skel skel-ava"></div><div class="skel skel-ln w80"></div><div class="skel skel-ln w55"></div><div class="skel skel-ln w65"></div></div>
+      <div class="skel-card"><div class="skel skel-ava"></div><div class="skel skel-ln w80"></div><div class="skel skel-ln w55"></div><div class="skel skel-ln w65"></div></div>
+      <div class="skel-card"><div class="skel skel-ava"></div><div class="skel skel-ln w80"></div><div class="skel skel-ln w55"></div><div class="skel skel-ln w65"></div></div>
+      <div class="skel-card"><div class="skel skel-ava"></div><div class="skel skel-ln w80"></div><div class="skel skel-ln w55"></div><div class="skel skel-ln w65"></div></div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="car-controls">
+      <button class="car-btn" id="carPrev">←</button>
+      <div class="car-dots" id="carDots"></div>
+      <button class="car-btn" id="carNext">→</button>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CATÁLOGO ─── -->
+<section id="catalogo">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-label">Directorio completo</div>
+      <h2 class="sec-title">Encuentra tu <em>especialista</em></h2>
+      <p class="sec-sub">Filtra por especialidad, busca por nombre o zona. Contacto directo, sin intermediarios.</p>
+    </div>
+
+    <div class="filters reveal d1" id="filtersBar">
+      <button class="f-btn on" data-f="all">Todos</button>
+      <button class="f-btn" data-f="Gasfitería">Gasfitería</button>
+      <button class="f-btn" data-f="Electricidad">Electricidad</button>
+      <button class="f-btn" data-f="Pintura">Pintura</button>
+      <button class="f-btn" data-f="Albañilería">Albañilería</button>
+      <button class="f-btn" data-f="Carpintería">Carpintería</button>
+      <button class="f-btn" data-f="__otros">Más servicios</button>
+      <div class="f-search">
+        <input type="text" id="searchInput" placeholder="Buscar maestro, zona o servicio...">
+      </div>
+    </div>
+
+    <!-- Skeleton grid mientras carga -->
+    <div class="cat-grid" id="catGrid">
+      <div class="skel-pcard"><div class="skel skel-banner"></div><div style="display:flex;gap:12px;align-items:flex-start"><div class="skel skel-ava"></div><div style="flex:1;display:flex;flex-direction:column;gap:8px"><div class="skel skel-ln w80"></div><div class="skel skel-ln w55"></div></div></div><div class="skel skel-ln w65"></div><div class="skel skel-ln w80" style="height:28px;border-radius:100px;margin-top:6px"></div></div>
+      <div class="skel-pcard"><div class="skel skel-banner"></div><div style="display:flex;gap:12px;align-items:flex-start"><div class="skel skel-ava"></div><div style="flex:1;display:flex;flex-direction:column;gap:8px"><div class="skel skel-ln w80"></div><div class="skel skel-ln w55"></div></div></div><div class="skel skel-ln w65"></div><div class="skel skel-ln w80" style="height:28px;border-radius:100px;margin-top:6px"></div></div>
+      <div class="skel-pcard"><div class="skel skel-banner"></div><div style="display:flex;gap:12px;align-items:flex-start"><div class="skel skel-ava"></div><div style="flex:1;display:flex;flex-direction:column;gap:8px"><div class="skel skel-ln w80"></div><div class="skel skel-ln w55"></div></div></div><div class="skel skel-ln w65"></div><div class="skel skel-ln w80" style="height:28px;border-radius:100px;margin-top:6px"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── REGISTRO ─── -->
+<section id="registro">
+  <div class="wrap">
+    <div class="reg-grid">
+
+      <!-- Left -->
+      <div class="reveal">
+        <div class="reg-callout"><span class="reg-callout-dot"></span> Cupos disponibles esta semana</div>
+        <h2 class="reg-h2">¿Eres maestro?<br>Llega a más clientes en <span>Santiago.</span></h2>
+        <p class="reg-p">La mayoría de los maestros siguen dependiendo solo del boca a boca. MAESTO te da un perfil verificado donde los clientes llegan a ti, directo por WhatsApp.</p>
+
+        <div class="benefits">
+          <div class="benefit">
+            <div class="benefit-ico">📲</div>
+            <div class="benefit-body">
+              <strong>Contacto directo por WhatsApp</strong>
+              <span>Sin intermediarios. Los clientes te escriben a ti.</span>
+            </div>
+          </div>
+          <div class="benefit">
+            <div class="benefit-ico">✅</div>
+            <div class="benefit-body">
+              <strong>Badge de verificación MAESTO</strong>
+              <span>Diferénciate con un respaldo real visible para el cliente.</span>
+            </div>
+          </div>
+          <div class="benefit">
+            <div class="benefit-ico">📍</div>
+            <div class="benefit-body">
+              <strong>Tú defines tu zona de cobertura</strong>
+              <span>Atiendes donde quieres. Sin desplazamientos innecesarios.</span>
+            </div>
+          </div>
+          <div class="benefit">
+            <div class="benefit-ico">🆓</div>
+            <div class="benefit-body">
+              <strong>Primeros 3 meses 100% gratis</strong>
+              <span>Sin tarjeta. Sin contrato. Sin sorpresas. Entra ahora.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="trust-pills">
+          <span class="trust-pill">Sin contrato</span>
+          <span class="trust-pill">Sin comisiones</span>
+          <span class="trust-pill">Sin app que descargar</span>
+          <span class="trust-pill">Sin tarjeta de crédito</span>
+        </div>
+      </div>
+
+      <!-- Right: form -->
+      <div class="reveal d2">
+        <div class="form-card">
+          <div class="form-card-title">Publica tu servicio — GRATIS</div>
+          <div class="form-card-sub">Te verificamos y publicamos en 24-48 horas. <strong style="color:var(--c-lt)">3 meses sin costo.</strong></div>
+
+          <form id="regForm" novalidate>
+            <div class="f-group">
+              <label class="f-label" for="fNombre">Nombre completo</label>
+              <input class="f-input" type="text" id="fNombre" placeholder="Juan Pérez González" autocomplete="name">
+            </div>
+            <div class="f-group">
+              <label class="f-label" for="fCat">Tu especialidad principal</label>
+              <select class="f-select" id="fCat">
+                <option value="" disabled selected>Selecciona tu especialidad</option>
+                <option>Gasfitería</option>
+                <option>Electricidad</option>
+                <option>Pintura</option>
+                <option>Albañilería</option>
+                <option>Carpintería</option>
+                <option>Cerrajería</option>
+                <option>Climatización</option>
+                <option>Aseo y limpieza</option>
+                <option>Jardinería</option>
+                <option>Fumigación</option>
+                <option>Mudanzas</option>
+                <option>Instalaciones</option>
+                <option>Otro</option>
+              </select>
+            </div>
+            <div class="f-group">
+              <label class="f-label" for="fSrv">¿Qué servicios ofreces?</label>
+              <input class="f-input" type="text" id="fSrv" placeholder="Ej: Reparación de cañerías, instalación de llaves" autocomplete="off">
+            </div>
+            <div class="f-row">
+              <div class="f-group">
+                <label class="f-label" for="fZona">¿Dónde atiendes?</label>
+                <input class="f-input" type="text" id="fZona" placeholder="Ej: Maipú, Pudahuel, Cerrillos" autocomplete="off">
+              </div>
+              <div class="f-group">
+                <label class="f-label" for="fTel">WhatsApp</label>
+                <input class="f-input" type="tel" id="fTel" placeholder="+56 9..." autocomplete="tel">
+              </div>
+            </div>
+            <button type="submit" class="btn btn-green f-submit">Registrarme gratis — 3 meses sin costo →</button>
+            <div class="f-msg" id="fMsg"></div>
+          </form>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─── -->
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <!-- Brand -->
+      <div class="foot-brand-wrap">
+        <div class="foot-brand-logo">MAESTO</div>
+        <div class="foot-brand-tag">Servicios verificados · Santiago, Chile</div>
+        <div class="foot-brand-desc">Directorio digital de especialistas verificados del hogar. Contacto directo por WhatsApp. Sin intermediarios.</div>
+        <div class="foot-social">
+          <a href="https://instagram.com/maesto.cl" target="_blank" rel="noopener" class="f-social-btn" title="Instagram">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".5" fill="currentColor"/></svg>
+          </a>
+          <a href="https://facebook.com/maesto.cl" target="_blank" rel="noopener" class="f-social-btn" title="Facebook">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+          </a>
+          <a href="https://wa.me/56900000000?text=Hola+MAESTO" target="_blank" rel="noopener" class="f-social-btn" title="WhatsApp">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          </a>
+        </div>
+      </div>
+      <!-- Nav col -->
+      <div>
+        <div class="foot-col-title">Navegación</div>
+        <div class="foot-links">
+          <a href="#directorio">Ver especialistas</a>
+          <a href="#catalogo">Buscar por categoría</a>
+          <a href="#registro">Registrarme como maestro</a>
+        </div>
+      </div>
+      <!-- Contact col -->
+      <div>
+        <div class="foot-col-title">Redes sociales</div>
+        <div class="foot-links">
+          <a href="https://instagram.com/maesto.cl" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://facebook.com/maesto.cl" target="_blank" rel="noopener">Facebook</a>
+          <a href="https://wa.me/56900000000?text=Hola+MAESTO,+necesito+información" target="_blank" rel="noopener">WhatsApp</a>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span class="foot-copy">MAESTO © 2026 · Servicios verificados · Santiago, Chile</span>
+      <span class="foot-seal">✦ DIRECTORIO VERIFICADO</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Floating WA -->
+<div class="wa-float">
+  <div class="wa-tooltip">¿Necesitas un maestro? Escríbenos 💬</div>
+  <a href="https://wa.me/56900000000?text=Hola+MAESTO%2C+necesito+un+maestro+para+un+servicio+del+hogar" target="_blank" rel="noopener" class="wa-btn" title="Contactar MAESTO por WhatsApp">
+    <div class="wa-ring"></div>
+    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+    </svg>
+  </a>
+</div>
+
+<!-- Toast container -->
+<div id="toastContainer"></div>
+
+<!-- Password modal -->
+<div id="gateLayer">
+  <div class="gate-box">
+    <div class="gate-heading">Acceso restringido</div>
+    <div class="gate-sub">MAESTO · v1.0</div>
+    <input class="gate-key" type="text" style="letter-spacing:.18em;-webkit-text-security:disc;text-security:disc" id="gateKey" placeholder="Contraseña" autocomplete="off">
+    <div class="gate-note" id="gateNote">Contraseña incorrecta. Intenta de nuevo.</div>
+    <div class="gate-row">
+      <button class="btn btn-outline" id="gateBack" style="padding:12px">Cancelar</button>
+      <button class="btn btn-primary" id="gateEnter" style="padding:12px">Entrar →</button>
+    </div>
+  </div>
+</div>
+
+<!-- overlay -->
+<div id="sectionLayer">
+  <div class="layer-top">
+    <span class="layer-brand">MAESTO</span>
+    <span class="layer-tag">Configuración</span>
+    <div class="layer-top-actions">
+      <button class="layer-tbtn" id="layerExport">↑ Exportar JSON</button>
+      <label class="layer-tbtn" style="cursor:pointer">↓ Importar JSON<input type="file" accept=".json" id="layerImport" style="display:none"></label>
+      <button class="layer-tbtn danger" id="layerExit">Salir</button>
+      <button class="layer-dismiss" id="layerClose">✕</button>
+    </div>
+  </div>
+
+  <div class="layer-body">
+    <!-- LIST -->
+    <div class="layer-index">
+      <div class="layer-index-head">
+        <div class="adm-count" id="layerCount">0 maestros</div>
+        <div class="layer-sw">
+          <input class="layer-sq" type="text" id="layerSearch" placeholder="Buscar maestro...">
+        </div>
+        <div class="layer-cf" id="layerCats">
+          <button class="layer-cfb on" data-cf="all">Todos</button>
+          <button class="layer-cfb" data-cf="Gasfitería">Gasfitería</button>
+          <button class="layer-cfb" data-cf="Electricidad">Electricidad</button>
+          <button class="layer-cfb" data-cf="Pintura">Pintura</button>
+          <button class="layer-cfb" data-cf="Albañilería">Albañilería</button>
+          <button class="layer-cfb" data-cf="Carpintería">Carpintería</button>
+          <button class="layer-cfb" data-cf="Otro">Otros</button>
+        </div>
+      </div>
+      <div class="layer-list" id="layerItems"></div>
+      <button class="layer-new" id="layerAddBtn">+ Agregar maestro</button>
+    </div>
+
+    <!-- FORM -->
+    <div class="layer-detail" id="layerFormCol">
+      <div class="layer-placeholder">
+        <div class="layer-placeholder-icon">🔧</div>
+        <p>Selecciona un maestro para editar, o presiona "Agregar maestro" para crear uno nuevo.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal -->
+<div class="modal-bg" id="modalBg">
+  <div class="modal" id="modal">
+    <button class="modal-close" id="modalClose">✕</button>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<!-- ─── Firebase SDK (Compat v10 — sin type=module) ──────────── -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+<script>
+'use strict';
+
+/* ═══════════════════════════════════════════════
+   CONSTANTES
+   ═══════════════════════════════════════════════ */
+/* ─── FIREBASE INIT ───────────────────────────── */
+const _fbCfg = {
+  apiKey:            "AIzaSyBaZ6RFIZyrpuWJKQpBvjOc09FD6UJJTOs",
+  authDomain:        "maesto-chile.firebaseapp.com",
+  projectId:         "maesto-chile",
+  storageBucket:     "maesto-chile.firebasestorage.app",
+  messagingSenderId: "33979277300",
+  appId:             "1:33979277300:web:738ba23e4de9cf036263a1",
+};
+firebase.initializeApp(_fbCfg);
+const db  = firebase.firestore();
+const COL = 'especialistas';
+
+/* ─── ADMIN PASS (⚠️ expuesta en fuente — migrar a Firebase Auth) ─ */
+const _mCfg = '#50147783';
+
+const CAT_COLORS = {
+  'Gasfitería':'#3b82f6','Electricidad':'#f59e0b','Pintura':'#8b5cf6',
+  'Albañilería':'#ef4444','Carpintería':'#10b981','Cerrajería':'#6366f1',
+  'Climatización':'#06b6d4','Jardinería':'#22c55e','Aseo y limpieza':'#ec4899',
+  'Fumigación':'#84cc16','Mudanzas':'#f97316','Instalaciones':'#a78bfa','Otro':'#C8773A'
+};
+
+const CATEGORIAS = Object.keys(CAT_COLORS);
+const MAIN_CATS  = ['Gasfitería','Electricidad','Pintura','Albañilería','Carpintería'];
+
+/* ═══════════════════════════════════════════════
+   SEED DATA — normalizado al schema completo
+   ═══════════════════════════════════════════════ */
+const SEED_DATA = [
+  {id:'m1',nombre:'Jorge Ramírez',    categoria:'Gasfitería',    servicios:'Filtraciones, cañerías, duchas, WC, llaves de paso',      zonas:'Maipú · Pudahuel · Cerrillos',           telefono:'56912345678',descripcion:'Maestro gasfiter con más de 10 años de experiencia. Atención de emergencias 24 hrs.',verificado:true,destacado:true, rating:4.9,rev:38,createdAt:1700000001000},
+  {id:'m2',nombre:'María Pedraza',    categoria:'Electricidad',  servicios:'Instalaciones eléctricas, tableros, certificaciones SEC', zonas:'Santiago · Ñuñoa · Providencia',          telefono:'56923456789',descripcion:'Electricista certificada SEC. Proyectos residenciales y comerciales.',               verificado:true,destacado:true, rating:5.0,rev:21,createdAt:1700000002000},
+  {id:'m3',nombre:'Carlos Araya',     categoria:'Pintura',       servicios:'Pintura interior/exterior, estuco, cielo, molduras',      zonas:'La Florida · Peñalolén · Macul',          telefono:'56934567890',descripcion:'Pintor con experiencia en proyectos residenciales grandes. Acabados impecables.',   verificado:true,destacado:false,rating:4.7,rev:53,createdAt:1700000003000},
+  {id:'m4',nombre:'Pedro Soto',       categoria:'Albañilería',   servicios:'Tabiques, porcelanatos, terrazo, construcción en seco',   zonas:'Puente Alto · La Pintana · San Bernardo', telefono:'56945678901',descripcion:'Maestro albanil con especialidad en construcción en seco y revestimientos.',        verificado:true,destacado:false,rating:4.8,rev:44,createdAt:1700000004000},
+  {id:'m5',nombre:'Ana González',     categoria:'Cerrajería',    servicios:'Cambio de chapas, duplicado de llaves, cierres de seguridad',zonas:'Vitacura · Las Condes · Lo Barnechea',  telefono:'56956789012',descripcion:'Cerrajera profesional, atención rápida en emergencias.',                            verificado:true,destacado:false,rating:4.9,rev:29,createdAt:1700000005000},
+  {id:'m6',nombre:'Luis Flores',      categoria:'Carpintería',   servicios:'Muebles a medida, closets, puertas, reparaciones',        zonas:'Estación Central · Quinta Normal',         telefono:'56967890123',descripcion:'Carpintero artesanal, trabajos a medida con maderas nobles.',                    verificado:true,destacado:false,rating:4.6,rev:67,createdAt:1700000006000},
+  {id:'m7',nombre:'Rodrigo Mora',     categoria:'Climatización', servicios:'Instalación y mantención de aires acondicionados, splits',zonas:'Maipú · Pudahuel · Padre Hurtado',         telefono:'56978901234',descripcion:'Técnico en climatización certificado. Instalación y mantención de equipos.',      verificado:true,destacado:false,rating:4.8,rev:31,createdAt:1700000007000},
+  {id:'m8',nombre:'Claudia Vega',     categoria:'Jardinería',    servicios:'Diseño de jardines, poda, riego automático, mantención',  zonas:'Providencia · Ñuñoa · La Reina',          telefono:'56989012345',descripcion:'Paisajista y jardinera certificada. Diseño y mantención de espacios verdes.',    verificado:true,destacado:false,rating:5.0,rev:18,createdAt:1700000008000},
+  {id:'m9',nombre:'Héctor Muñoz',     categoria:'Gasfitería',    servicios:'Calefont, termos, radiadores, red de gas, calefacción',   zonas:'Renca · Conchalí · Huechuraba',           telefono:'56990123456',descripcion:'Gasfiter especialista en sistemas de calefacción y gas.',                         verificado:true,destacado:false,rating:4.7,rev:42,createdAt:1700000009000},
+  {id:'m10',nombre:'Sandra Rojas',    categoria:'Aseo y limpieza',servicios:'Limpieza profunda, alfombras, tapizados, post obra',     zonas:'Santiago · Providencia · Ñuñoa',          telefono:'56901234567',descripcion:'Especialista en limpieza profunda y post construcción.',                           verificado:true,destacado:false,rating:4.9,rev:76,createdAt:1700000010000},
+  {id:'m11',nombre:'Óscar Castro',    categoria:'Pintura',       servicios:'Pintura al agua, óleo, barnices, restauración de muebles',zonas:'Puente Alto · Pirque',                     telefono:'56912348765',descripcion:'Pintor especialista en restauración y acabados decorativos.',                    verificado:true,destacado:false,rating:4.5,rev:39,createdAt:1700000011000},
+  {id:'m12',nombre:'Patricia Díaz',   categoria:'Instalaciones', servicios:'Alarmas, cámaras, domótica, intercomunicadores',         zonas:'Las Condes · Vitacura · Providencia',     telefono:'56923457654',descripcion:'Técnica en seguridad electrónica y domótica residencial.',                      verificado:true,destacado:false,rating:4.8,rev:25,createdAt:1700000012000},
+];
+
+/* ═══════════════════════════════════════════════
+   ESTADO GLOBAL
+   ═══════════════════════════════════════════════ */
+let state = {
+  maestros:        [],
+  selectedId:      null,
+  isLayerOpen:     false,
+  layerFilter:     'all',
+  layerSearch:     '',
+  /* UI pública */
+  activeFilter:    'all',
+  searchQuery:     '',
+};
+
+/* ═══════════════════════════════════════════════
+   CAPA DE DATOS
+   ═══════════════════════════════════════════════ */
+/* ═══════════════════════════════════════════════
+   CAPA DE DATOS — FIRESTORE
+   ═══════════════════════════════════════════════ */
+
+/**
+ * Suscripción en tiempo real a Firestore.
+ * onSnapshot dispara renderAll() en TODOS los dispositivos
+ * cada vez que el dato cambia — sin polling, sin localStorage.
+ */
+function initFirestore() {
+  db.collection(COL)
+    .orderBy('createdAt', 'desc')
+    .onSnapshot(snapshot => {
+      // Si la colección está vacía → sembrar datos iniciales
+      if (snapshot.empty) {
+        seedFirestore();
+        return;
+      }
+      state.maestros = snapshot.docs.map(d => {
+        const data = d.data();
+        return {
+          ...data,
+          id:        d.id,
+          // Normalizar Timestamp de Firestore a ms
+          createdAt: data.createdAt?.toMillis?.() ?? data.createdAt ?? Date.now(),
+          rev:       data.rev ?? 0,
+        };
+      });
+      renderAll();
+    }, err => {
+      // Fallback offline: seed en memoria (sin persistir)
+      console.error('[MAESTO] Firestore error:', err.code, err.message);
+      if (!state.maestros.length) {
+        state.maestros = SEED_DATA.map(m => ({ ...m }));
+        renderAll();
+      }
+      toast('⚠️ Sin conexión — mostrando datos locales.', 'err');
+    });
+}
+
+/**
+ * Popula Firestore la primera vez que la colección está vacía.
+ * Usa batch write para atomicidad. IDs originales conservados.
+ */
+async function seedFirestore() {
+  try {
+    const batch = db.batch();
+    SEED_DATA.forEach(({ id, createdAt, ...data }) => {
+      batch.set(db.collection(COL).doc(id), {
+        ...data,
+        createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+        rev: data.rev ?? 0,
+      });
+    });
+    await batch.commit();
+    // onSnapshot se dispara automáticamente tras el seed
+  } catch (e) {
+    console.error('[MAESTO] Seed error:', e);
+    state.maestros = SEED_DATA.map(m => ({ ...m }));
+    renderAll();
+  }
+}
+
+function setState(partial) {
+  Object.assign(state, partial);
+}
+
+/* ═══════════════════════════════════════════════
+   MOTOR CENTRAL
+   ═══════════════════════════════════════════════ */
+/* ─── sync() obsoleta — onSnapshot re-renderiza automáticamente ─ */
+/* Se conserva como no-op para no romper llamadas residuales       */
+function sync() { /* no-op */ }
+
+function renderAll() {
+  renderCarousel();
+  renderCatalogo();
+  renderTicker();
+  updateTrustCount();
+  if (state.isLayerOpen) renderLayerList();
+}
+
+/* Actualiza el conteo en vivo del hero trust strip */
+function updateTrustCount() {
+  const verified = state.maestros.filter(m => m.verificado !== false).length;
+  const el = document.getElementById('trustCount');
+  if (el) el.textContent = verified;
+}
+
+/* ═══════════════════════════════════════════════
+   UTILS
+   ═══════════════════════════════════════════════ */
+function generarId() {
+  return (typeof crypto !== 'undefined' && crypto.randomUUID)
+    ? crypto.randomUUID()
+    : 'u_' + Date.now() + '_' + Math.random().toString(36).slice(2, 9);
+}
+
+function getIni(nombre) {
+  return nombre.trim().split(/\s+/).slice(0, 2).map(p => (p[0] || '').toUpperCase()).join('');
+}
+
+function renderStars(r) {
+  const f = Math.floor(r), h = r - f >= .5 ? 1 : 0;
+  return '★'.repeat(f) + (h ? '½' : '') + '☆'.repeat(5 - f - h);
+}
+
+function enc(s) { return encodeURIComponent(s); }
+
+function esc(s) {
+  return String(s)
+    .replace(/&/g, '&amp;')
+    .replace(/"/g, '&quot;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+}
+
+function validTel(t) { return /^(\+?56)?9\d{8}$/.test(t.replace(/[\s+\-]/g, '')); }
+
+function normTel(t) {
+  const s = t.replace(/[\s+\-]/g, '');
+  if (s.startsWith('56')) return s;
+  if (s.startsWith('9'))  return '56' + s;
+  return '569' + s;
+}
+
+/* Normaliza texto para búsqueda tolerante a tildes, mayúsculas y variaciones */
+function normalize(s) {
+  return String(s).toLowerCase()
+    .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9\s]/g, '');
+}
+
+function validarFormulario(v) {
+  const errs = [];
+  if (!v.nombre || v.nombre.length < 4) errs.push({ field: 'nombre', msg: 'Nombre: Ingresa tu nombre verdadero.' });
+  if (!v.categoria) errs.push({ field: 'categoria', msg: 'Categoría: Selecciona una especialidad.' });
+  if (!v.servicios || v.servicios.length < 5) errs.push({ field: 'servicios', msg: 'Servicios: Describe tus servicios.' });
+  if (!v.zonas || v.zonas.length < 3) errs.push({ field: 'zonas', msg: 'Zonas: También puedes indicar que atiendes en un solo lugar.' });
+  if (!validTel(v.telefono)) errs.push({ field: 'telefono', msg: 'Teléfono: el formato debe ser el siguiente (+569XXXXXXXX).' });
+  return errs;
+}
+
+/* ═══════════════════════════════════════════════
+   CRUD
+   ═══════════════════════════════════════════════ */
+/* ═══════════════════════════════════════════════
+   CRUD — FIRESTORE
+   ═══════════════════════════════════════════════ */
+async function createMaestro(data) {
+  const payload = {
+    nombre:      data.nombre.trim(),
+    categoria:   data.categoria,
+    servicios:   data.servicios.trim(),
+    zonas:       data.zonas.trim(),
+    telefono:    normTel(data.telefono),
+    descripcion: (data.descripcion || '').trim(),
+    verificado:  data.verificado !== false,
+    destacado:   data.destacado === true,
+    rating:      parseFloat(data.rating) || 5.0,
+    rev:         0,
+    createdAt:   firebase.firestore.FieldValue.serverTimestamp(),
+  };
+  const docRef = await db.collection(COL).add(payload);
+  return { id: docRef.id, ...payload };
+}
+
+async function updateMaestro(id, data) {
+  await db.collection(COL).doc(id).update({
+    nombre:      data.nombre.trim(),
+    categoria:   data.categoria,
+    servicios:   data.servicios.trim(),
+    zonas:       data.zonas.trim(),
+    telefono:    normTel(data.telefono),
+    descripcion: (data.descripcion || '').trim(),
+    verificado:  data.verificado !== false,
+    destacado:   data.destacado === true,
+    rating:      parseFloat(data.rating) || 5.0,
+  });
+}
+
+async function deleteMaestro(id) {
+  if (state.selectedId === id) setState({ selectedId: null });
+  await db.collection(COL).doc(id).delete();
+}
+
+/* ═══════════════════════════════════════════════
+   TOAST
+   ═══════════════════════════════════════════════ */
+function toast(msg, type = 'info') {
+  const c = document.getElementById('toastContainer');
+  const t = document.createElement('div');
+  t.className = `toast ${type}`;
+  t.textContent = msg;
+  c.appendChild(t);
+  setTimeout(() => {
+    t.classList.add('toast-out');
+    setTimeout(() => t.remove(), 280);
+  }, 2800);
+}
+
+/* ═══════════════════════════════════════════════
+   ORDENAMIENTO
+   ═══════════════════════════════════════════════ */
+function sortedMaestros(list) {
+  return [...list].sort((a, b) => {
+    if (b.destacado !== a.destacado) return b.destacado ? 1 : -1;
+    return (b.createdAt || 0) - (a.createdAt || 0);
+  });
+}
+
+/* ═══════════════════════════════════════════════
+   RENDER — TICKER
+   ═══════════════════════════════════════════════ */
+function renderTicker() {
+  const ticker = document.getElementById('ticker');
+  // Solo maestros verificados en el ticker público
+  const list = sortedMaestros(state.maestros.filter(m => m.verificado !== false));
+  if (!list.length) { ticker.innerHTML = ''; return; }
+  const chips = list.map(m => `
+    <div class="ticker-chip">
+      <div class="ticker-chip-ava" style="background:${CAT_COLORS[m.categoria] || '#C8773A'}">${getIni(m.nombre)}</div>
+      <span>${esc(m.nombre)} · ${esc(m.categoria)}</span>
+      <div class="ticker-chip-dot"></div>
+    </div>`).join('');
+  ticker.innerHTML = chips + chips;
+}
+
+/* ═══════════════════════════════════════════════
+   RENDER — CAROUSEL (Sección 2)
+   ═══════════════════════════════════════════════ */
+function renderCarousel() {
+  const track = document.getElementById('carTrack');
+  // Solo verificados en la vista pública del carousel
+  const list  = sortedMaestros(state.maestros.filter(m => m.verificado !== false));
+
+  track.innerHTML = list.map(m => `
+    <div class="dir-card" data-id="${esc(m.id)}">
+      <div class="dir-card-top">
+        <div class="dir-ava" style="background:linear-gradient(135deg,${CAT_COLORS[m.categoria] || '#C8773A'},#E09B5C)">${getIni(m.nombre)}</div>
+        <span class="badge badge-verified">✦ VERIFICADO</span>
+      </div>
+      <div class="dir-name">${esc(m.nombre)}</div>
+      <div class="dir-spec">${esc(m.categoria)}</div>
+      <div class="dir-zone">📍 ${esc(m.zonas.split('·')[0].trim())}</div>
+      <div class="dir-tags">${m.servicios.split(',').slice(0, 3).map(s => `<span class="dir-tag">${esc(s.trim())}</span>`).join('')}</div>
+      <div class="dir-foot">
+        <div class="dir-rating"><span class="stars">${renderStars(m.rating)}</span> ${m.rating} <span style="font-size:10px;color:var(--muted2)">(${m.rev})</span></div>
+        <a href="https://wa.me/${m.telefono}?text=Hola+${enc(m.nombre)}%2C+te+vi+en+MAESTO.+Necesito+ayuda+con+${enc(m.categoria)}.+¿Podemos+coordinar%3F"
+           target="_blank" rel="noopener" class="btn btn-wa" onclick="event.stopPropagation()">WhatsApp</a>
+      </div>
+    </div>`).join('');
+
+  track.querySelectorAll('.dir-card').forEach(card => {
+    card.addEventListener('click', e => {
+      if (e.target.closest('a, button')) return;
+      const m = state.maestros.find(x => x.id === card.dataset.id);
+      if (m) openModal(m);
+    });
+  });
+
+  buildDots(list.length);
+}
+
+function buildDots(total) {
+  const dots  = document.getElementById('carDots');
+  const outer = document.getElementById('carOuter');
+  const cardW = 256 + 16;
+  const perPage = Math.max(1, Math.floor(outer.offsetWidth / cardW));
+  const pages   = Math.ceil(total / perPage);
+  dots.innerHTML = Array.from({ length: Math.min(pages, 8) }, (_, i) =>
+    `<div class="car-dot${i === 0 ? ' on' : ''}" data-p="${i}"></div>`
+  ).join('');
+  dots.querySelectorAll('.car-dot').forEach(d => d.addEventListener('click', () => scrollPage(+d.dataset.p)));
+}
+
+function scrollPage(p) {
+  const outer  = document.getElementById('carOuter');
+  const cardW  = 256 + 16;
+  const perPage = Math.max(1, Math.floor(outer.offsetWidth / cardW));
+  outer.scrollTo({ left: p * perPage * cardW, behavior: 'smooth' });
+  document.querySelectorAll('.car-dot').forEach((d, i) => d.classList.toggle('on', i === p));
+}
+
+document.getElementById('carOuter').addEventListener('scroll', function () {
+  const cardW   = 256 + 16;
+  const perPage = Math.max(1, Math.floor(this.offsetWidth / cardW));
+  const p = Math.round(this.scrollLeft / (cardW * perPage));
+  document.querySelectorAll('.car-dot').forEach((d, i) => d.classList.toggle('on', i === p));
+}, { passive: true });
+
+document.getElementById('carPrev').addEventListener('click', () =>
+  document.getElementById('carOuter').scrollBy({ left: -300, behavior: 'smooth' }));
+document.getElementById('carNext').addEventListener('click', () =>
+  document.getElementById('carOuter').scrollBy({ left: 300, behavior: 'smooth' }));
+
+/* ═══════════════════════════════════════════════
+   RENDER — CATÁLOGO (Sección 4)
+   ═══════════════════════════════════════════════ */
+function renderCatalogo() {
+  const grid = document.getElementById('catGrid');
+
+  // Solo maestros verificados en la vista pública
+  const list = sortedMaestros(state.maestros.filter(m => m.verificado !== false)).filter(m => {
+    const fOk = state.activeFilter === 'all'
+      || m.categoria === state.activeFilter
+      || (state.activeFilter === '__otros' && !MAIN_CATS.includes(m.categoria));
+    // Búsqueda tolerante a tildes, mayúsculas y variaciones de escritura
+    const q   = normalize(state.searchQuery);
+    const sOk = !q || [m.nombre, m.categoria, m.zonas, m.servicios].some(x => normalize(x).includes(q));
+    return fOk && sOk;
+  });
+
+  if (!list.length) {
+    grid.innerHTML = `<div class="no-res">🔍<p>Sin resultados para tu búsqueda.<br>Prueba otra categoría, zona o especialidad.</p></div>`;
+    return;
+  }
+
+  // Mensaje WA con contexto de categoría para reducir fricción
+  grid.innerHTML = list.map((m, i) => `
+    <div class="p-card" data-id="${esc(m.id)}" style="animation-delay:${i * 0.04}s">
+      <div class="p-banner" style="background:linear-gradient(90deg,${CAT_COLORS[m.categoria] || '#C8773A'},#E09B5C)"></div>
+      <div class="p-body">
+        <div class="p-head">
+          <div class="p-ava" style="background:linear-gradient(135deg,${CAT_COLORS[m.categoria] || '#C8773A'},#E09B5C)">${getIni(m.nombre)}</div>
+          <div>
+            <div class="p-name">${esc(m.nombre)}</div>
+            <div class="p-spec">${esc(m.categoria)}</div>
+            <div class="p-zone">📍 ${esc(m.zonas.split('·')[0].trim())}</div>
+          </div>
+        </div>
+        <div class="p-srvs">${esc(m.servicios)}</div>
+        <div class="p-foot">
+          <div class="p-rating">
+            <span class="stars">${renderStars(m.rating)}</span>
+            ${m.rating}
+            <span style="font-size:10px;color:var(--muted2)">(${m.rev})</span>
+          </div>
+          <span class="badge badge-verified">✦ VERIFICADO</span>
+        </div>
+        <button class="p-wa" style="width:100%;justify-content:center;margin-top:12px"
+          data-wa="${m.telefono}" data-nombre="${esc(m.nombre)}" data-cat="${esc(m.categoria)}">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="#25D366"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Contactar por WhatsApp
+        </button>
+      </div>
+    </div>`).join('');
+
+  grid.querySelectorAll('.p-card').forEach(card => {
+    card.addEventListener('click', e => {
+      const waBtn = e.target.closest('[data-wa]');
+      if (waBtn) {
+        e.stopPropagation();
+        window.open(`https://wa.me/${waBtn.dataset.wa}?text=Hola+${enc(waBtn.dataset.nombre)}%2C+te+vi+en+MAESTO.+Necesito+ayuda+con+${enc(waBtn.dataset.cat)}.+%C2%BFPodemos+coordinar%3F`, '_blank');
+        return;
+      }
+      const m = state.maestros.find(x => x.id === card.dataset.id);
+      if (m) openModal(m);
+    });
+  });
+}
+
+/* ═══════════════════════════════════════════════
+   MODAL PERFIL PÚBLICO
+   ═══════════════════════════════════════════════ */
+function openModal(m) {
+  document.getElementById('modalBody').innerHTML = `
+    <div class="modal-top">
+      <div class="modal-ava" style="background:linear-gradient(135deg,${CAT_COLORS[m.categoria] || '#C8773A'},#E09B5C)">${getIni(m.nombre)}</div>
+      <div>
+        <div class="modal-name">${esc(m.nombre)}</div>
+        <div class="modal-spec">${esc(m.categoria)}</div>
+        <span class="badge badge-verified">✦ MAESTO VERIFICADO</span>
+      </div>
+    </div>
+    <div class="modal-section">Zona de trabajo</div>
+    <div class="modal-text">📍 ${esc(m.zonas)}</div>
+    ${m.descripcion ? `<div class="modal-section">Sobre el maestro</div><div class="modal-text">${esc(m.descripcion)}</div>` : ''}
+    <div class="modal-section">Servicios que ofrece</div>
+    <div class="modal-text">${esc(m.servicios)}</div>
+    <div class="modal-rating">
+      <span class="stars" style="font-size:15px">${renderStars(m.rating)}</span>
+      <span class="modal-r-num">${m.rating}</span>
+      <span class="modal-r-label">${m.rev} evaluaciones</span>
+    </div>
+    <div class="modal-foot">
+      <a href="https://wa.me/${m.telefono}?text=Hola+${enc(m.nombre)}%2C+te+vi+en+MAESTO.+Necesito+ayuda+con+${enc(m.categoria)}.+%C2%BFPodemos+coordinar%3F"
+         target="_blank" rel="noopener" class="btn btn-green">Contactar por WhatsApp</a>
+    </div>`;
+  document.getElementById('modalBg').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  document.getElementById('modalBg').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+document.getElementById('modalClose').addEventListener('click', closeModal);
+document.getElementById('modalBg').addEventListener('click', e => { if (e.target === e.currentTarget) closeModal(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeModal(); closeLayer(); } });
+
+/* ═══════════════════════════════════════════════
+   FILTROS PÚBLICOS
+   ═══════════════════════════════════════════════ */
+document.getElementById('filtersBar').addEventListener('click', e => {
+  const btn = e.target.closest('.f-btn');
+  if (!btn) return;
+  document.querySelectorAll('.f-btn').forEach(b => b.classList.remove('on'));
+  btn.classList.add('on');
+  setState({ activeFilter: btn.dataset.f });
+  renderCatalogo();
+});
+
+let sTimer;
+document.getElementById('searchInput').addEventListener('input', e => {
+  clearTimeout(sTimer);
+  sTimer = setTimeout(() => { setState({ searchQuery: e.target.value }); renderCatalogo(); }, 260);
+});
+
+/* ═══════════════════════════════════════════════
+   FORM PÚBLICO — Registro maestro
+   ═══════════════════════════════════════════════ */
+document.getElementById('regForm').addEventListener('submit', async function (e) {
+  e.preventDefault();
+  const msg = document.getElementById('fMsg');
+  msg.className = 'f-msg';
+
+  const fields = {
+    nombre:   document.getElementById('fNombre'),
+    cat:      document.getElementById('fCat'),
+    srv:      document.getElementById('fSrv'),
+    zona:     document.getElementById('fZona'),
+    tel:      document.getElementById('fTel'),
+  };
+  Object.values(fields).forEach(f => f.classList.remove('error'));
+
+  const v = {
+    nombre:    fields.nombre.value.trim(),
+    categoria: fields.cat.value,
+    servicios: fields.srv.value.trim(),
+    zonas:     fields.zona.value.trim(),
+    telefono:  fields.tel.value.trim(),
+  };
+
+  const errs = validarFormulario(v);
+  if (errs.length) {
+    const first = errs[0];
+    const fieldMap = { nombre: 'nombre', categoria: 'cat', servicios: 'srv', zonas: 'zona', telefono: 'tel' };
+    if (fields[fieldMap[first.field]]) fields[fieldMap[first.field]].classList.add('error');
+    msg.className = 'f-msg err';
+    msg.textContent = '⚠️ ' + first.msg;
+    return;
+  }
+
+  const nuevo = await createMaestro({
+    ...v,
+    verificado: false,   // ← Requiere aprobación manual desde el panel admin
+    estado: 'pendiente', // ← Visible solo en panel admin hasta verificar
+  });
+  msg.className = 'f-msg ok';
+  msg.textContent = `✅ ¡Listo, ${v.nombre.split(' ')[0]}! Revisaremos tus datos y te publicamos en las próximas 24-48 horas hábiles.`;
+  this.reset();
+
+  // ⚠️ REEMPLAZA 56900000000 con tu número real de WhatsApp admin
+  const waAdmin = enc(`🆕 Nuevo registro MAESTO (pendiente de verificación):\n*${v.nombre}* | ${v.categoria}\nZonas: ${v.zonas}\nTel: ${nuevo.telefono || v.telefono}`);
+  setTimeout(() => window.open(`https://wa.me/56900000000?text=${waAdmin}`, '_blank'), 1200);
+});
+
+/* ─── ACCESO ───
+   ═══════════════════════════════════════════════ */
+function openLayer() {
+  setState({ isLayerOpen: true });
+  document.getElementById('sectionLayer').classList.add('open');
+  document.body.style.overflow = 'hidden';
+  renderLayerList();
+}
+
+function closeLayer() {
+  setState({ isLayerOpen: false, selectedId: null });
+  document.getElementById('sectionLayer').classList.remove('open');
+  // Reset mobile slide state
+  document.querySelector('.layer-index')?.classList.remove('slide-out');
+  document.getElementById('layerFormCol')?.classList.remove('slide-in');
+  document.body.style.overflow = '';
+}
+
+document.getElementById('cfgBtn').addEventListener('click', () => {
+  document.getElementById('gateLayer').classList.add('open');
+  setTimeout(() => document.getElementById('gateKey').focus(), 100);
+});
+
+document.getElementById('gateBack').addEventListener('click', () => {
+  document.getElementById('gateLayer').classList.remove('open');
+  document.getElementById('gateKey').value = '';
+  document.getElementById('gateNote').classList.remove('show');
+});
+
+function submitPassword() {
+  const pw = document.getElementById('gateKey').value;
+  if (pw === _mCfg) {
+    document.getElementById('gateLayer').classList.remove('open');
+    document.getElementById('gateKey').value = '';
+    document.getElementById('gateNote').classList.remove('show');
+    openLayer();
+  } else {
+    const inp = document.getElementById('gateKey');
+    inp.classList.add('shake');
+    document.getElementById('gateNote').classList.add('show');
+    inp.value = '';
+    inp.focus();
+    setTimeout(() => inp.classList.remove('shake'), 360);
+  }
+}
+
+document.getElementById('gateEnter').addEventListener('click', submitPassword);
+document.getElementById('gateKey').addEventListener('keydown', e => { if (e.key === 'Enter') submitPassword(); });
+document.getElementById('gateLayer').addEventListener('click', e => {
+  if (e.target === e.currentTarget) {
+    e.currentTarget.classList.remove('open');
+    document.getElementById('gateKey').value = '';
+    document.getElementById('gateNote').classList.remove('show');
+  }
+});
+
+document.getElementById('layerClose').addEventListener('click', closeLayer);
+document.getElementById('layerExit').addEventListener('click', closeLayer);
+
+/* ─── HELPERS ───
+   ═══════════════════════════════════════════════ */
+function isCompact() { return window.innerWidth <= 780; }
+
+function layerShowDetail() {
+  if (!isCompact()) return;
+  document.querySelector('.layer-index').classList.add('slide-out');
+  document.getElementById('layerFormCol').classList.add('slide-in');
+}
+
+function layerShowIndex() {
+  if (!isCompact()) return;
+  document.querySelector('.layer-index').classList.remove('slide-out');
+  document.getElementById('layerFormCol').classList.remove('slide-in');
+}
+
+/* ─── INDEX ───
+   ═══════════════════════════════════════════════ */
+function renderLayerList() {
+  const list = sortedMaestros(state.maestros).filter(m => {
+    const fOk = state.layerFilter === 'all'
+      || m.categoria === state.layerFilter
+      || (state.layerFilter === 'Otro' && !CATEGORIAS.filter(c => c !== 'Otro').includes(m.categoria));
+    const q   = normalize(state.layerSearch);
+    const sOk = !q || normalize(m.nombre).includes(q) || normalize(m.categoria).includes(q);
+    return fOk && sOk;
+  });
+
+  const pending = state.maestros.filter(m => m.verificado === false).length;
+  const countEl = document.getElementById('layerCount');
+  countEl.innerHTML = `${list.length} / ${state.maestros.length} maestros`
+    + (pending ? ` &nbsp;<span style="color:#f59e0b;font-weight:700">· ${pending} pendiente${pending > 1 ? 's' : ''}</span>` : '');
+
+  const items = document.getElementById('layerItems');
+  items.innerHTML = list.map(m => `
+    <div class="layer-row${state.selectedId === m.id ? ' active' : ''}" data-id="${esc(m.id)}">
+      <div class="layer-row-ava" style="background:linear-gradient(135deg,${CAT_COLORS[m.categoria] || '#C8773A'},#E09B5C)">${getIni(m.nombre)}</div>
+      <div style="flex:1;min-width:0">
+        <div class="layer-row-name">${esc(m.nombre)}</div>
+        <div class="layer-row-cat">${esc(m.categoria)}</div>
+      </div>
+      <div class="layer-row-badges">
+        ${m.verificado === false ? '<span class="badge-pending"><span class="layer-pending-dot"></span>Pendiente</span>' : ''}
+        ${m.destacado && m.verificado !== false ? '<span class="layer-score dest">★</span>' : ''}
+        ${m.verificado !== false ? `<span class="layer-score">${m.rating}</span>` : ''}
+      </div>
+    </div>`).join('');
+
+  items.querySelectorAll('.layer-row').forEach(el => {
+    el.addEventListener('click', () => {
+      const m = state.maestros.find(x => x.id === el.dataset.id);
+      if (m) { setState({ selectedId: m.id }); renderLayerList(); renderLayerForm(m); layerShowDetail(); }
+    });
+  });
+}
+
+/* ─── DETAIL ───
+   ═══════════════════════════════════════════════ */
+function catOptions(selected = '') {
+  return CATEGORIAS.map(c =>
+    `<option value="${c}"${c === selected ? ' selected' : ''}>${c}</option>`
+  ).join('');
+}
+
+function renderLayerForm(m = null) {
+  const isNew = !m;
+  const col = document.getElementById('layerFormCol');
+
+  col.innerHTML = `
+    <button class="layer-nav-back" id="layerBackBtn">← Volver a la lista</button>
+    <div class="layer-detail-title">${isNew ? 'Agregar maestro' : 'Editar maestro'}</div>
+    <div class="layer-detail-sub">${isNew ? 'Completa todos los campos obligatorios.' : `ID: ${m.id}`}</div>
+    <form id="layerForm" class="layer-fields" novalidate>
+      <div>
+        <label class="layer-fl">Nombre completo *</label>
+        <input class="layer-fi" name="nombre" value="${esc(m?.nombre || '')}" placeholder="Juan Pérez González" required>
+      </div>
+      <div>
+        <label class="layer-fl">Categoría *</label>
+        <select class="layer-fs" name="categoria">
+          <option value="" disabled ${!m ? 'selected' : ''}>Seleccionar...</option>
+          ${catOptions(m?.categoria)}
+        </select>
+      </div>
+      <div class="full">
+        <label class="layer-fl">Servicios *</label>
+        <input class="layer-fi" name="servicios" value="${esc(m?.servicios || '')}" placeholder="Filtraciones, cañerías, duchas...">
+      </div>
+      <div>
+        <label class="layer-fl">Zonas *</label>
+        <input class="layer-fi" name="zonas" value="${esc(m?.zonas || '')}" placeholder="Maipú · Cerrillos">
+      </div>
+      <div>
+        <label class="layer-fl">Teléfono *</label>
+        <input class="layer-fi" name="telefono" value="${esc(m?.telefono || '')}" placeholder="+56912345678">
+      </div>
+      <div class="full">
+        <label class="layer-fl">Descripción breve</label>
+        <textarea class="layer-ft" name="descripcion" placeholder="Breve presentación del maestro...">${esc(m?.descripcion || '')}</textarea>
+      </div>
+      <div>
+        <label class="layer-fl">Rating (1–5)</label>
+        <input class="layer-fi" name="rating" type="number" min="1" max="5" step="0.1" value="${m?.rating || 5.0}">
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <div class="layer-toggle-row">
+          <div><div class="layer-toggle-label">Verificado</div><div style="font-size:11px;color:var(--muted2)">Muestra badge oficial</div></div>
+          <label class="layer-toggle"><input type="checkbox" name="verificado" ${(m?.verificado !== false) ? 'checked' : ''}><span class="layer-toggle-slider"></span></label>
+        </div>
+        <div class="layer-toggle-row">
+          <div><div class="layer-toggle-label">Destacado</div><div style="font-size:11px;color:var(--muted2)">Aparece primero siempre</div></div>
+          <label class="layer-toggle"><input type="checkbox" name="destacado" ${m?.destacado ? 'checked' : ''}><span class="layer-toggle-slider"></span></label>
+        </div>
+      </div>
+      <div class="layer-fields-actions">
+        <button type="submit" class="btn btn-primary">${isNew ? '+ Crear maestro' : '✓ Guardar cambios'}</button>
+        <button type="button" class="btn btn-outline" id="layerFormCancel">Cancelar</button>
+        ${!isNew ? `<button type="button" class="layer-remove-btn" id="layerDelBtn">🗑 Eliminar</button>` : ''}
+      </div>
+    </form>`;
+
+  document.getElementById('layerBackBtn').addEventListener('click', () => {
+    layerShowIndex();
+    setState({ selectedId: null });
+    renderLayerList();
+  });
+
+  document.getElementById('layerFormCancel').addEventListener('click', () => {
+    setState({ selectedId: null });
+    renderLayerList();
+    layerShowIndex();
+    col.innerHTML = `<button class="layer-nav-back" id="layerBackBtnEmpty">← Volver a la lista</button><div class="layer-placeholder"><div class="layer-placeholder-icon">🔧</div><p>Selecciona un maestro para editar, o presiona "Agregar maestro".</p></div>`;
+    document.getElementById('layerBackBtnEmpty')?.addEventListener('click', () => layerShowIndex());
+  });
+
+  if (!isNew) {
+    document.getElementById('layerDelBtn').addEventListener('click', () => {
+      if (confirm(`¿Eliminar a ${m.nombre}? Esta acción no se puede deshacer.`)) {
+        deleteMaestro(m.id);
+        toast(`🗑 ${m.nombre} eliminado.`, 'err');
+        layerShowIndex();
+        col.innerHTML = `<button class="layer-nav-back" id="layerBackBtnDel">← Volver a la lista</button><div class="layer-placeholder"><div class="layer-placeholder-icon">🔧</div><p>Maestro eliminado correctamente.</p></div>`;
+        document.getElementById('layerBackBtnDel')?.addEventListener('click', () => layerShowIndex());
+      }
+    });
+  }
+
+  document.getElementById('layerForm').addEventListener('submit', async function (e) {
+    e.preventDefault();
+    const fd = new FormData(this);
+    const data = {
+      nombre:      fd.get('nombre').trim(),
+      categoria:   fd.get('categoria'),
+      servicios:   fd.get('servicios').trim(),
+      zonas:       fd.get('zonas').trim(),
+      telefono:    fd.get('telefono').trim(),
+      descripcion: fd.get('descripcion').trim(),
+      rating:      parseFloat(fd.get('rating')) || 5.0,
+      verificado:  fd.get('verificado') === 'on',
+      destacado:   fd.get('destacado') === 'on',
+    };
+
+    // Limpiar errores previos
+    this.querySelectorAll('.layer-fi.err,.layer-fs.err').forEach(f => f.classList.remove('err'));
+
+    const errs = validarFormulario(data);
+    if (errs.length) {
+      errs.forEach(er => {
+        const f = this.querySelector(`[name="${er.field}"]`);
+        if (f) f.classList.add('err');
+      });
+      toast('⚠️ ' + errs[0].msg, 'err');
+      return;
+    }
+
+    if (isNew) {
+      await createMaestro(data);
+      toast(`✔ ${data.nombre} creado correctamente.`, 'ok');
+    } else {
+      await updateMaestro(m.id, data);
+      toast(`✔ ${data.nombre} actualizado.`, 'ok');
+    }
+
+    setState({ selectedId: null });
+    renderLayerList();
+    layerShowIndex();
+    col.innerHTML = `<button class="layer-nav-back" id="layerBackBtnSave">← Volver a la lista</button><div class="layer-placeholder"><div class="layer-placeholder-icon">🔧</div><p>Cambios guardados. Selecciona otro maestro o agrega uno nuevo.</p></div>`;
+    document.getElementById('layerBackBtnSave')?.addEventListener('click', () => layerShowIndex());
+  });
+}
+
+/* ─── CONTROLES ───
+   ═══════════════════════════════════════════════ */
+document.getElementById('layerAddBtn').addEventListener('click', () => {
+  setState({ selectedId: null });
+  renderLayerList();
+  renderLayerForm(null);
+  layerShowDetail();
+});
+
+// search
+document.getElementById('layerSearch').addEventListener('input', e => {
+  setState({ layerSearch: e.target.value });
+  renderLayerList();
+});
+
+// category filter
+document.getElementById('layerCats').addEventListener('click', e => {
+  const btn = e.target.closest('.layer-cfb');
+  if (!btn) return;
+  document.querySelectorAll('.layer-cfb').forEach(b => b.classList.remove('on'));
+  btn.classList.add('on');
+  setState({ layerFilter: btn.dataset.cf });
+  renderLayerList();
+});
+
+/* ═══════════════════════════════════════════════
+   EXPORT / IMPORT JSON
+   ═══════════════════════════════════════════════ */
+document.getElementById('layerExport').addEventListener('click', () => {
+  const payload = JSON.stringify({ version: 1, lastUpdate: Date.now(), maestros: state.maestros }, null, 2);
+  const blob = new Blob([payload], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `maesto_backup_${new Date().toISOString().slice(0, 10)}.json`;
+  a.click();
+  URL.revokeObjectURL(a.href);
+  toast('↑ Backup exportado correctamente.', 'info');
+});
+
+document.getElementById('layerImport').addEventListener('change', function () {
+  const file = this.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = async ev => {
+    try {
+      const data = JSON.parse(ev.target.result);
+      if (!Array.isArray(data.maestros)) throw new Error('Formato inválido');
+      if (!confirm(`Importar ${data.maestros.length} maestros? Se REEMPLAZARÁ todo el contenido en Firestore.`)) return;
+
+      toast('⏳ Importando en Firestore…', 'info');
+
+      // 1. Borrar colección actual
+      const existing = await db.collection(COL).get();
+      if (!existing.empty) {
+        const delBatch = db.batch();
+        existing.docs.forEach(d => delBatch.delete(d.ref));
+        await delBatch.commit();
+      }
+
+      // 2. Escribir nuevos maestros (máx 500 por batch — límite Firestore)
+      const chunks = [];
+      for (let i = 0; i < data.maestros.length; i += 499) chunks.push(data.maestros.slice(i, i + 499));
+      for (const chunk of chunks) {
+        const wb = db.batch();
+        chunk.forEach(m => {
+          const { id, createdAt, ...rest } = m;
+          const ref = id ? db.collection(COL).doc(String(id)) : db.collection(COL).doc();
+          wb.set(ref, { ...rest, createdAt: createdAt || Date.now(), rev: rest.rev || 0 });
+        });
+        await wb.commit();
+      }
+
+      toast(`↓ ${data.maestros.length} maestros importados en Firestore.`, 'ok');
+      renderLayerList();
+    } catch (e) {
+      console.error('[MAESTO] Import error:', e);
+      toast('✖ Error al importar. Verifica el archivo JSON.', 'err');
+    }
+    this.value = '';
+  };
+  reader.readAsText(file);
+});
+
+/* ═══════════════════════════════════════════════
+   NAV SCROLL
+   ═══════════════════════════════════════════════ */
+const navEl = document.getElementById('nav');
+window.addEventListener('scroll', () => navEl.classList.toggle('scrolled', scrollY > 50), { passive: true });
+
+const ham = document.getElementById('navHam');
+const mob = document.getElementById('mobMenu');
+ham.addEventListener('click', () => {
+  const o = !(ham.getAttribute('aria-expanded') === 'true');
+  ham.setAttribute('aria-expanded', o);
+  mob.classList.toggle('open', o);
+  document.body.style.overflow = o ? 'hidden' : '';
+});
+document.querySelectorAll('.mob-link').forEach(l => l.addEventListener('click', () => {
+  ham.setAttribute('aria-expanded', 'false');
+  mob.classList.remove('open');
+  document.body.style.overflow = '';
+}));
+
+/* ═══════════════════════════════════════════════
+   SCROLL REVEAL
+   ═══════════════════════════════════════════════ */
+const revObs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('v'); revObs.unobserve(e.target); } });
+}, { threshold: .1 });
+document.querySelectorAll('.reveal').forEach(el => revObs.observe(el));
+
+/* ═══════════════════════════════════════════════
+   INIT
+   ═══════════════════════════════════════════════ */
+document.addEventListener('DOMContentLoaded', () => {
+  initFirestore(); // Reemplaza loadData() + renderAll() — Firestore se encarga
+});
+</script>
+
+
+</body>
+</html>
